@@ -6,7 +6,7 @@ export default function SettingsPage() {
   const handleResetProgress = () => {
     if (
       window.confirm(
-        "Are you sure you want to reset all progress? This cannot be undone."
+        "Möchtest du wirklich den gesamten Lernfortschritt zurücksetzen? Dieser Vorgang kann nicht rückgängig gemacht werden."
       )
     ) {
       resetProgress();
@@ -17,23 +17,17 @@ export default function SettingsPage() {
   return (
     <div className="learning-page learning-page--settings">
       <header className="learning-page-header">
-        <h1>Settings</h1>
-        <p>Manage your learning preferences</p>
+        <h1>Einstellungen</h1>
+        <p>Lerneinstellungen verwalten</p>
       </header>
 
       <main className="learning-page-content">
         <section className="mfe-academy-settings-section">
-          <h2>Learning Preferences</h2>
+          <h2>App Benachrichtigungen</h2>
           <div className="mfe-academy-settings-option">
             <label>
               <input type="checkbox" defaultChecked />
-              Enable notifications
-            </label>
-          </div>
-          <div className="mfe-academy-settings-option">
-            <label>
-              <input type="checkbox" defaultChecked />
-              Show progress in sidebar
+              Benachrichtigungen erlauben
             </label>
           </div>
         </section>
@@ -43,19 +37,19 @@ export default function SettingsPage() {
           <div className="mfe-academy-settings-option">
             <label>
               <input type="checkbox" defaultChecked />
-              Allow tracking of learning patterns
+              Erfassung von Lernmustern zulassen
             </label>
           </div>
         </section>
 
         <section className="mfe-academy-settings-section mfe-academy-danger-zone">
           <h2>Danger Zone</h2>
-          <p>These actions cannot be undone.</p>
+          <p>Diese Aktionen können nicht rückgängig gemacht werden.</p>
           <button
             className="mfe-academy-btn mfe-academy-btn--danger"
             onClick={handleResetProgress}
           >
-            Reset All Progress
+            Alle Fortschritte zurücksetzen
           </button>
         </section>
       </main>

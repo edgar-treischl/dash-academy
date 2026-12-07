@@ -18,7 +18,7 @@ export default function ErrorPage() {
         Page Not Found
       </h1>
       <p style={{ marginBottom: '1.5rem', color: '#666', maxWidth: '600px' }}>
-        The page you're looking for doesn't exist or an error occurred.
+        Upps ... das ist wohl etwas schief gelaufen. Diese Seite existiert nicht.
       </p>
       <button
         onClick={() => window.history.back()}
@@ -33,7 +33,7 @@ export default function ErrorPage() {
           fontWeight: 'bold',
         }}
       >
-        Go Back
+        Zurück
       </button>
     </div>
   );
