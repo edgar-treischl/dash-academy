@@ -7,7 +7,16 @@ import { useGameStore } from "../store/gameStore";
 export function FactSheet() {
   const returnToHeadquarters = useGameStore((state) => state.returnToHeadquarters);
   const openVariablePicker = useGameStore((state) => state.openVariablePicker);
+  
+  if (!datasets || datasets.length === 0) {
+    throw new Error("Dataset not found: Unable to load investigation data");
+  }
+  
   const observations = datasets[0].observations;
+
+  if (!observations || observations.length === 0) {
+    throw new Error("No observations found in dataset");
+  }
 
   return (
     <motion.main

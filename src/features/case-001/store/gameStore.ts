@@ -21,6 +21,35 @@ interface GameState {
   resetDecisionAnswers: () => void;
 }
 
+// Wrap localStorage access to handle MFE context issues
+const createSafeStorage = () => {
+  return {
+    getItem: (name: string) => {
+      try {
+        const item = localStorage?.getItem(name);
+        return item;
+      } catch (error) {
+        console.warn(`localStorage access denied for "${name}":`, error);
+        return null;
+      }
+    },
+    setItem: (name: string, value: string) => {
+      try {
+        localStorage?.setItem(name, value);
+      } catch (error) {
+        console.warn(`localStorage write denied for "${name}":`, error);
+      }
+    },
+    removeItem: (name: string) => {
+      try {
+        localStorage?.removeItem(name);
+      } catch (error) {
+        console.warn(`localStorage delete denied for "${name}":`, error);
+      }
+    },
+  };
+};
+
 export const useGameStore = create<GameState>()(
   persist(
     (set) => ({
@@ -60,7 +89,8 @@ export const useGameStore = create<GameState>()(
     }),
     {
       name: "dash-academy-case-001",
-      partialize: (state) => ({ progressByCase: state.progressByCase }),
+      storage: createSafeStorage() as any,
+      partialize: (state) => ({ progressByCase: state.progressByCase }) as any,
     },
   ),
 );

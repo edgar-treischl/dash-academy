@@ -7,6 +7,7 @@ interface ErrorBoundaryProps {
 interface ErrorBoundaryState {
   hasError: boolean;
   error: Error | null;
+  errorInfo: { componentStack: string } | null;
 }
 
 export class ErrorBoundary extends React.Component<
@@ -15,15 +16,17 @@ export class ErrorBoundary extends React.Component<
 > {
   constructor(props: ErrorBoundaryProps) {
     super(props);
-    this.state = { hasError: false, error: null };
+    this.state = { hasError: false, error: null, errorInfo: null };
   }
 
   static getDerivedStateFromError(error: Error) {
     return { hasError: true, error };
   }
 
-  componentDidCatch(error: Error) {
+  componentDidCatch(error: Error, errorInfo: { componentStack: string }) {
     console.error('ErrorBoundary caught error:', error);
+    console.error('Component stack:', errorInfo.componentStack);
+    this.setState({ errorInfo });
   }
 
   render() {
@@ -59,6 +62,8 @@ export class ErrorBoundary extends React.Component<
               maxWidth: '600px',
               textAlign: 'left',
               marginBottom: '1.5rem',
+              maxHeight: '300px',
+              overflowY: 'auto',
             }}
           >
             <summary style={{ cursor: 'pointer', fontWeight: 'bold' }}>
@@ -70,11 +75,15 @@ export class ErrorBoundary extends React.Component<
                 overflow: 'auto',
                 fontSize: '0.875rem',
                 color: '#d32f2f',
+                whiteSpace: 'pre-wrap',
+                wordBreak: 'break-word',
               }}
             >
               {this.state.error?.toString()}
-              {'\n'}
+              {'\n\n'}
               {this.state.error?.stack}
+              {'\n\n'}
+              {this.state.errorInfo?.componentStack}
             </pre>
           </details>
           <button
@@ -99,3 +108,4 @@ export class ErrorBoundary extends React.Component<
     return this.props.children;
   }
 }
+

@@ -11,20 +11,26 @@ import { useGameStore } from "./store/gameStore";
 import "./case-001.css";
 
 export default function Case001Page() {
-  const currentScreen = useGameStore((state) => state.currentScreen);
-  const caseRef = useRef<HTMLDivElement>(null);
+  try {
+    const currentScreen = useGameStore((state) => state.currentScreen);
+    const caseRef = useRef<HTMLDivElement>(null);
 
-  return (
-    <div className="game-shell" ref={caseRef}>
-      <ScrollToTop contentRef={caseRef} resetKey={currentScreen} />
-      <AnimatePresence mode="wait">
-        {currentScreen === "headquarters" && <Headquarters key="headquarters" />}
-        {currentScreen === "fact-sheet" && <FactSheet key="fact-sheet" />}
-        {currentScreen === "data-explorer" && <DataExplorer key="data-explorer" />}
-        {currentScreen === "effect-explorer" && <EffectExplorer key="effect-explorer" />}
-        {currentScreen === "regression-explorer" && <RegressionExplorer key="regression-explorer" />}
-        {currentScreen === "decision-room" && <DecisionRoom key="decision-room" />}
-      </AnimatePresence>
-    </div>
-  );
+    return (
+      <div className="game-shell" ref={caseRef}>
+        <ScrollToTop contentRef={caseRef} resetKey={currentScreen} />
+        <AnimatePresence mode="wait">
+          {currentScreen === "headquarters" && <Headquarters key="headquarters" />}
+          {currentScreen === "fact-sheet" && <FactSheet key="fact-sheet" />}
+          {currentScreen === "data-explorer" && <DataExplorer key="data-explorer" />}
+          {currentScreen === "effect-explorer" && <EffectExplorer key="effect-explorer" />}
+          {currentScreen === "regression-explorer" && <RegressionExplorer key="regression-explorer" />}
+          {currentScreen === "decision-room" && <DecisionRoom key="decision-room" />}
+        </AnimatePresence>
+      </div>
+    );
+  } catch (error) {
+    throw new Error(
+      `Failed to initialize Case001Page: ${error instanceof Error ? error.message : String(error)}`
+    );
+  }
 }
