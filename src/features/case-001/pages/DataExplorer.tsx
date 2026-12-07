@@ -35,7 +35,7 @@ export function DataExplorer() {
     return (
       <main className="headquarters">
         <button className="back-button" onClick={returnToHeadquarters}>
-          <ArrowLeft size={16} /> HAUPTQUARTIER
+          <ArrowLeft size={16} /> HEADQUARTER
         </button>
         <h1>Variablenanalyse</h1>
         <p>Für diesen Fall sind noch keine Daten verfügbar.</p>
@@ -53,7 +53,7 @@ export function DataExplorer() {
       exit={{ opacity: 0, y: -12 }}
     >
       <button className="back-button" onClick={returnToHeadquarters}>
-        <ArrowLeft size={16} /> HAUPTQUARTIER
+        <ArrowLeft size={16} /> HEADQUARTER
       </button>
 
       <header className="evidence-heading">

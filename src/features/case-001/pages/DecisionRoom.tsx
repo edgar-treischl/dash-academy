@@ -31,7 +31,7 @@ export function DecisionRoom() {
     return (
       <main className="headquarters">
         <button className="back-button" onClick={returnToHeadquarters}>
-          <ArrowLeft size={16} /> ZURÜCK ZUR ZENTRALE
+          <ArrowLeft size={16} /> ZURÜCK ZUM HEADQUARTER
         </button>
         <p>Für diesen Fall wurden keine Entscheidungsfragen gefunden.</p>
       </main>
@@ -73,7 +73,7 @@ export function DecisionRoom() {
       exit={{ opacity: 0, y: -12 }}
     >
       <button className="back-button" onClick={returnToHeadquarters}>
-        <ArrowLeft size={16} /> ZURÜCK ZUR ZENTRALE
+        <ArrowLeft size={16} /> ZURÜCK ZUM HEADQUARTER
       </button>
 
       <header className="evidence-heading">
@@ -121,7 +121,7 @@ export function DecisionRoom() {
                 </button>
               )}
               <button className="decision-button decision-button--primary" onClick={returnToHeadquarters}>
-                Zurück zur Zentrale
+                Zurück zum HEADQUARTER
               </button>
             </div>
           </div>

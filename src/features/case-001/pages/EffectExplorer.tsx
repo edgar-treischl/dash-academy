@@ -40,7 +40,7 @@ export function EffectExplorer() {
     return (
       <main className="headquarters">
         <button className="back-button" onClick={returnToHeadquarters}>
-          <ArrowLeft size={16} /> HAUPTQUARTIER
+          <ArrowLeft size={16} /> HEADQUARTER
         </button>
         <h1>Zusammenhänge untersuchen</h1>
         <p>Für diesen Fall sind noch keine Daten verfügbar.</p>
@@ -60,7 +60,7 @@ export function EffectExplorer() {
       exit={{ opacity: 0, y: -12 }}
     >
       <button className="back-button" onClick={returnToHeadquarters}>
-        <ArrowLeft size={16} /> HAUPTQUARTIER
+        <ArrowLeft size={16} /> HEADQUARTER
       </button>
 
       <header className="evidence-heading">

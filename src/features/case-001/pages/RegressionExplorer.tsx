@@ -90,7 +90,7 @@ export function RegressionExplorer() {
       exit={{ opacity: 0, y: -12 }}
     >
       <button className="back-button" onClick={returnToHeadquarters}>
-        <ArrowLeft size={16} /> HAUPTQUARTIER
+        <ArrowLeft size={16} /> HEADQUARTER
       </button>
 
       <header className="evidence-heading">
