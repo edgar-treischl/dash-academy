@@ -1,6 +1,7 @@
 import { motion } from "motion/react";
 import { cases } from "../data/cases";
 import { useGameStore } from "../store/gameStore";
+import assetUrl from "../assets/plot.svg";
 
 
 export function Headquarters() {
@@ -16,7 +17,7 @@ export function Headquarters() {
   const gameCase = cases.find((item) => item.id === selectedCaseId);
   
   // Construct asset URL for MFE compatibility
-  const assetUrl = `${new URL(/* @vite-ignore */ '../', import.meta.url).href}assets/plot.svg`;
+  // const assetUrl = `${new URL(/* @vite-ignore */ '../', import.meta.url).href}assets/plot.svg`;
 
   if (!gameCase || !progress) {
     return (
