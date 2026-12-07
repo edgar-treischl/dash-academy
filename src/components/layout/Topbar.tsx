@@ -1,5 +1,5 @@
 
-import { Bell, Search, BookOpen } from "lucide-react";
+import { Bell, BookOpen } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 export default function Topbar() {
@@ -18,13 +18,6 @@ export default function Topbar() {
       </div>
 
       <div className="mfe-academy-topbar-right">
-        <div className="mfe-academy-search-box">
-          <Search size={18} />
-          <input
-            type="text"
-            placeholder="Suche ..."
-          />
-        </div>
 
         <button
           className="mfe-academy-notification-button"
