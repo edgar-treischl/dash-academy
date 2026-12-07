@@ -1,7 +1,6 @@
 import { motion } from "motion/react";
 import { cases } from "../data/cases";
 import { useGameStore } from "../store/gameStore";
-import assetUrl from "../assets/plot.svg";
 
 
 export function Headquarters() {
@@ -16,8 +15,8 @@ export function Headquarters() {
   const openDecisionRoom = useGameStore((state) => state.openDecisionRoom);
   const gameCase = cases.find((item) => item.id === selectedCaseId);
   
-  // Construct asset URL for MFE compatibility
-  // const assetUrl = `${new URL(/* @vite-ignore */ '../', import.meta.url).href}assets/plot.svg`;
+  // Construct asset URL for MFE compatibility using import.meta.url
+  const assetUrl = new URL('../assets/plot.svg', import.meta.url).href;
 
   if (!gameCase || !progress) {
     return (
