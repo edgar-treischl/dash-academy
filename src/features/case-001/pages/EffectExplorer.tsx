@@ -1,8 +1,8 @@
+
 import { useState } from "react";
 import { ArrowLeft, ChartScatter } from "lucide-react";
 import { motion } from "motion/react";
 import CaseIntroButton from "../CaseIntroButton";
-
 
 import { Scatterplot } from "../components/investigation/Scatterplot";
 import { StratifiedScatterplot } from "../components/investigation/StratifiedScatterplot";
@@ -29,9 +29,9 @@ export function EffectExplorer() {
     return (
       <main className="headquarters">
         <button className="back-button" onClick={returnToHeadquarters}>
-          <ArrowLeft size={16} /> BACK
+          <ArrowLeft size={16} /> ZURÜCK
         </button>
-        <p>Investigation not found.</p>
+        <p>Untersuchungsfall nicht gefunden.</p>
       </main>
     );
   }
@@ -40,16 +40,16 @@ export function EffectExplorer() {
     return (
       <main className="headquarters">
         <button className="back-button" onClick={returnToHeadquarters}>
-          <ArrowLeft size={16} /> HEADQUARTERS
+          <ArrowLeft size={16} /> HAUPTQUARTIER
         </button>
-        <h1>Effect explorer</h1>
-        <p>No dataset is available for this case yet.</p>
+        <h1>Zusammenhänge untersuchen</h1>
+        <p>Für diesen Fall sind noch keine Daten verfügbar.</p>
       </main>
     );
   }
 
   const chartData = dataset.observations;
-  const chartDescription = `${variableLabels[yKey]} against ${variableLabels[xKey]}`;
+  const chartDescription = `${variableLabels[yKey]} in Abhängigkeit von ${variableLabels[xKey]}`;
   const correlation = pearsonCorrelation(chartData.map((item) => ({ x: item[xKey], y: item[yKey] })));
 
   return (
@@ -60,24 +60,24 @@ export function EffectExplorer() {
       exit={{ opacity: 0, y: -12 }}
     >
       <button className="back-button" onClick={returnToHeadquarters}>
-        <ArrowLeft size={16} /> HEADQUARTERS
+        <ArrowLeft size={16} /> HAUPTQUARTIER
       </button>
 
       <header className="evidence-heading">
-        <span className="eyebrow">CASE #{gameCase.number} / EFFECT EXPLORER</span>
-        <h1>Effect explorer</h1>
-        <p>Compare two variables and investigate their relationship.</p>
+        <span className="eyebrow">FALL #{gameCase.number} / ZUSAMMENHÄNGE UNTERSUCHEN</span>
+        <h1>Zusammenhänge untersuchen</h1>
+        <p>Vergleiche zwei Variablen und untersuche ihren Zusammenhang.</p>
       </header>
 
-      <section className="effect-workspace" aria-label="Effect exploration">
+      <section className="effect-workspace" aria-label="Untersuchung von Zusammenhängen">
         <div className="effect-layout">
-          <aside className="effect-controls" aria-label="Variable selection and analysis options">
+          <aside className="effect-controls" aria-label="Variablenauswahl und Analyseoptionen">
             <div className="effect-variables">
-              <h2>Select variables</h2>
+              <h2>Variablen auswählen</h2>
               <fieldset className="control-group">
-                <legend className="sr-only">Axis selection</legend>
+                <legend className="sr-only">Achsen auswählen</legend>
                 <div>
-                  <label htmlFor="x-variable">Horizontal axis</label>
+                  <label htmlFor="x-variable">Horizontale Achse</label>
                   <select
                     id="x-variable"
                     value={xKey}
@@ -90,7 +90,7 @@ export function EffectExplorer() {
                   </select>
                 </div>
                 <div>
-                  <label htmlFor="y-variable">Vertical axis</label>
+                  <label htmlFor="y-variable">Vertikale Achse</label>
                   <select
                     id="y-variable"
                     value={yKey}
@@ -106,18 +106,18 @@ export function EffectExplorer() {
             </div>
 
             <div className="effect-options">
-              <h3>Analysis options</h3>
+              <h3>Analyseoptionen</h3>
               <fieldset className="control-group">
-                <legend className="sr-only">Visualization options</legend>
+                <legend className="sr-only">Visualisierungsoptionen</legend>
                 <div>
-                  <label htmlFor="color-variable">Color by</label>
+                  <label htmlFor="color-variable">Färbung nach</label>
                   <select
                     id="color-variable"
                     value={colorKey || ""}
                     onChange={(event) => setColorKey(event.target.value ? (event.target.value as VariableId) : undefined)}
                     className="effect-select"
                   >
-                    <option value="">None</option>
+                    <option value="">Keine</option>
                     {variables.map((id) => (
                       <option key={id} value={id}>{variableLabels[id]}</option>
                     ))}
@@ -129,39 +129,39 @@ export function EffectExplorer() {
                     checked={showRegression}
                     onChange={(e) => setShowRegression(e.target.checked)}
                   />
-                  <span>Show regression line & 95% CI</span>
+                  <span>Regressionsgerade und 95-%-Konfidenzintervall anzeigen</span>
                 </label>
               </fieldset>
             </div>
 
             <div className="effect-view-mode">
-              <h3>Visualization mode</h3>
+              <h3>Darstellungsmodus</h3>
               <div className="view-mode-buttons">
                 <button
                   className={`view-mode-btn ${viewMode === "colored" ? "active" : ""}`}
                   onClick={() => setViewMode("colored")}
                 >
-                  Colored Points
+                  Farbige Datenpunkte
                 </button>
                 <button
                   className={`view-mode-btn ${viewMode === "stratified" ? "active" : ""}`}
                   onClick={() => setViewMode("stratified")}
                   disabled={!colorKey}
                 >
-                  Stratified View
+                  Getrennte Gruppenansicht
                 </button>
               </div>
             </div>
 
             <div className="effect-correlation-panel">
               <div className="correlation-block">
-                <p className="correlation-label">Pearson r</p>
+                <p className="correlation-label">Pearson-Korrelation (r)</p>
                 <p className={correlation === null ? "correlation-unavailable" : "correlation-value"}>
                   {correlation === null ? "—" : correlation.toFixed(2)}
                 </p>
                 {correlation === null && (
                   <p className="correlation-note">
-                    Requires variation in both variables.
+                    Beide Variablen müssen eine Streuung aufweisen.
                   </p>
                 )}
               </div>
@@ -172,10 +172,10 @@ export function EffectExplorer() {
             <div className="effect-chart-heading">
               <div>
                 <h2>{chartDescription}</h2>
-                <p>Horizontal: {variableLabels[xKey]} ({variableUnits[xKey]}) · Vertical: {variableLabels[yKey]} ({variableUnits[yKey]})</p>
+                <p>Horizontal: {variableLabels[xKey]} ({variableUnits[xKey]}) · Vertikal: {variableLabels[yKey]} ({variableUnits[yKey]})</p>
                 {viewMode === "stratified" && colorKey && (
                   <p className="chart-subheading">
-                    Split by {variableLabels[colorKey]} to compare relationships across groups
+                    Aufgeteilt nach {variableLabels[colorKey]}, um Zusammenhänge zwischen den Gruppen zu vergleichen
                   </p>
                 )}
               </div>
@@ -194,11 +194,11 @@ export function EffectExplorer() {
                 showRegression={showRegression}
                 colorKey={colorKey}
                 colorLabel={colorKey ? variableLabels[colorKey] : undefined}
-                ariaLabel={`Scatterplot showing ${chartDescription}${
+                ariaLabel={`Streudiagramm zur Darstellung von ${chartDescription}${
                   showRegression
-                    ? " with linear regression line and 95% confidence band"
+                    ? " mit linearer Regressionsgerade und 95-%-Konfidenzband"
                     : ""
-                }${colorKey ? ` colored by ${variableLabels[colorKey]}` : ""}.`}
+                }${colorKey ? `, eingefärbt nach ${variableLabels[colorKey]}` : ""}.`}
               />
             ) : colorKey ? (
               <StratifiedScatterplot
@@ -212,27 +212,29 @@ export function EffectExplorer() {
                 xUnit={variableUnits[xKey]}
                 yUnit={variableUnits[yKey]}
                 showRegression={showRegression}
-                ariaLabel={`Stratified scatterplots showing ${chartDescription}, split by ${
+                ariaLabel={`Getrennte Streudiagramme zur Darstellung von ${chartDescription}, aufgeteilt nach ${
                   variableLabels[colorKey]
                 }${
                   showRegression
-                    ? " with linear regression lines and 95% confidence bands"
+                    ? " mit linearen Regressionsgeraden und 95-%-Konfidenzbändern"
                     : ""
                 }`}
               />
             ) : (
-              <p className="explorer-info">Select a variable to color by to use Stratified View</p>
+              <p className="explorer-info">
+                Wähle eine Variable für die Färbung aus, um die getrennte Gruppenansicht zu verwenden.
+              </p>
             )}
 
             <p className="chart-info">
-              {chartData.length} school observations. Axes are scaled to the data and may not start at zero.
+              {chartData.length} Beobachtungen von Schulen. Die Achsen werden an die Daten angepasst und beginnen möglicherweise nicht bei null.
             </p>
 
-                  <CaseIntroButton
-        onClick={openRegressionExplorer}
-      >
-        Konfundierung prüfen
-        </CaseIntroButton>
+            <CaseIntroButton
+              onClick={openRegressionExplorer}
+            >
+              Konfundierung prüfen
+            </CaseIntroButton>
           </div>
         </div>
       </section>

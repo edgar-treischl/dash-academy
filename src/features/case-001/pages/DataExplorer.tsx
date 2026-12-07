@@ -1,8 +1,8 @@
+
 import { useState } from "react";
 import { ArrowLeft, BarChart3 } from "lucide-react";
 import { motion } from "motion/react";
 import CaseIntroButton from "../CaseIntroButton";
-
 
 import { HistogramComponent } from "../components/investigation/HistogramComponent";
 import { BoxplotComponent } from "../components/investigation/BoxplotComponent";
@@ -24,9 +24,9 @@ export function DataExplorer() {
     return (
       <main className="headquarters">
         <button className="back-button" onClick={returnToHeadquarters}>
-          <ArrowLeft size={16} /> BACK
+          <ArrowLeft size={16} /> ZURÜCK
         </button>
-        <p>Investigation not found.</p>
+        <p>Untersuchungsfall nicht gefunden.</p>
       </main>
     );
   }
@@ -35,10 +35,10 @@ export function DataExplorer() {
     return (
       <main className="headquarters">
         <button className="back-button" onClick={returnToHeadquarters}>
-          <ArrowLeft size={16} /> HEADQUARTERS
+          <ArrowLeft size={16} /> HAUPTQUARTIER
         </button>
-        <h1>Variable analysis</h1>
-        <p>No dataset is available for this case yet.</p>
+        <h1>Variablenanalyse</h1>
+        <p>Für diesen Fall sind noch keine Daten verfügbar.</p>
       </main>
     );
   }
@@ -53,22 +53,22 @@ export function DataExplorer() {
       exit={{ opacity: 0, y: -12 }}
     >
       <button className="back-button" onClick={returnToHeadquarters}>
-        <ArrowLeft size={16} /> HEADQUARTERS
+        <ArrowLeft size={16} /> HAUPTQUARTIER
       </button>
 
       <header className="evidence-heading">
-        <span className="eyebrow">CASE #{gameCase.number} / DATA EXPLORER</span>
-        <h1>Data explorer</h1>
-        <p>Explore individual variables and their distributions.</p>
+        <span className="eyebrow">FALL #{gameCase.number} / DATENEXPLORER</span>
+        <h1>Daten erkunden</h1>
+        <p>Untersuche einzelne Variablen und ihre Verteilungen.</p>
       </header>
 
-      <section className="data-workspace" aria-label="Data exploration">
+      <section className="data-workspace" aria-label="Datenanalyse">
         <div className="data-layout">
-          <aside className="data-controls" aria-label="Variable selection">
+          <aside className="data-controls" aria-label="Variablenauswahl">
             <div className="data-variables">
-              <h2>Select a variable</h2>
+              <h2>Variable auswählen</h2>
               <fieldset className="explorer-choice">
-                <legend className="sr-only">Available variables</legend>
+                <legend className="sr-only">Verfügbare Variablen</legend>
                 <div className="variable-options">
                   {variables.map((id) => (
                     <label key={id} className="explorer-option">
@@ -88,11 +88,11 @@ export function DataExplorer() {
 
             <div className="data-info-panel">
               <div className="info-block">
-                <p className="info-label">Unit</p>
+                <p className="info-label">Einheit</p>
                 <p className="info-value">{variableUnits[selectedVariable]}</p>
               </div>
               <div className="info-block">
-                <p className="info-label">Schools</p>
+                <p className="info-label">Schulen</p>
                 <p className="info-value">{chartData.length}</p>
               </div>
             </div>
@@ -102,7 +102,7 @@ export function DataExplorer() {
             <div className="data-chart-heading">
               <div>
                 <h2>{variableLabels[selectedVariable]}</h2>
-                <p>Distribution of values across {chartData.length} schools</p>
+                <p>Verteilung der Werte an {chartData.length} Schulen</p>
               </div>
               <BarChart3 size={22} aria-hidden="true" />
             </div>
@@ -113,13 +113,13 @@ export function DataExplorer() {
                 dataKey={selectedVariable}
                 dataLabel={variableLabels[selectedVariable]}
                 dataUnit={variableUnits[selectedVariable]}
-                ariaLabel={`Histogram showing distribution of ${variableLabels[selectedVariable]}. The observations are available in the data table below.`}
+                ariaLabel={`Histogramm zur Verteilung von ${variableLabels[selectedVariable]}. Die Beobachtungswerte sind in der nachfolgenden Datentabelle aufgeführt.`}
                 bins={20}
               />
             </div>
 
             <div className="stats-section">
-              <h3>Summary statistics</h3>
+              <h3>Zusammenfassende Statistiken</h3>
               <BoxplotComponent
                 data={chartData}
                 dataKey={selectedVariable}
@@ -127,25 +127,21 @@ export function DataExplorer() {
                 dataUnit={variableUnits[selectedVariable]}
               />
 
-                    <CaseIntroButton
-        onClick={openEffectExplorer}
-      >
-        Zu den Zusammenhängen
-        </CaseIntroButton>
-              
+              <CaseIntroButton
+                onClick={openEffectExplorer}
+              >
+                Zu den Zusammenhängen
+              </CaseIntroButton>
             </div>
-            
-
-            
 
             <details className="chart-data">
-              <summary>View all data</summary>
+              <summary>Alle Daten anzeigen</summary>
               <div className="chart-table-scroll">
                 <table>
                   <caption>{dataset.title}: {variableLabels[selectedVariable]}</caption>
                   <thead>
                     <tr>
-                      <th scope="col">School</th>
+                      <th scope="col">Schule</th>
                       <th scope="col">{variableLabels[selectedVariable]} ({variableUnits[selectedVariable]})</th>
                     </tr>
                   </thead>

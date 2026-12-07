@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { motion } from "motion/react";
@@ -30,9 +31,9 @@ export function DecisionRoom() {
     return (
       <main className="headquarters">
         <button className="back-button" onClick={returnToHeadquarters}>
-          <ArrowLeft size={16} /> BACK TO HEADQUARTERS
+          <ArrowLeft size={16} /> ZURÜCK ZUR ZENTRALE
         </button>
-        <p>No decision questions found for this case.</p>
+        <p>Für diesen Fall wurden keine Entscheidungsfragen gefunden.</p>
       </main>
     );
   }
@@ -72,21 +73,21 @@ export function DecisionRoom() {
       exit={{ opacity: 0, y: -12 }}
     >
       <button className="back-button" onClick={returnToHeadquarters}>
-        <ArrowLeft size={16} /> BACK TO HEADQUARTERS
+        <ArrowLeft size={16} /> ZURÜCK ZUR ZENTRALE
       </button>
 
       <header className="evidence-heading">
-        <span className="eyebrow">CASE #{gameCase.number} / DECISION QUESTIONS</span>
-        <h1>Investigation decisions</h1>
-        <p>Answer critical questions about your investigation.</p>
+        <span className="eyebrow">FALL NR. {gameCase.number} / ENTSCHEIDUNGSFRAGEN</span>
+        <h1>Ermittlungsentscheidungen</h1>
+        <p>Beantworte wichtige Fragen zu deinen Ermittlungen.</p>
       </header>
 
-      <section className="decision-panel" aria-label="Decision questions">
+      <section className="decision-panel" aria-label="Entscheidungsfragen">
         {showResults ? (
           <div className="decision-feedback-container">
-            <h2>Quiz results</h2>
+            <h2>Ergebnisse des Quiz</h2>
             <p className="decision-score" aria-live="polite">
-              <span className="decision-score-label">Correct answers</span>
+              <span className="decision-score-label">Richtige Antworten</span>
               <span className="decision-score-value">{correctCount} / {questions.length}</span>
             </p>
             {questions.map((question, index) => {
@@ -97,14 +98,14 @@ export function DecisionRoom() {
                 <article key={question.id} className={`decision-result ${answer?.isCorrect ? "correct" : "incorrect"}`}>
                   <div className="decision-result-content">
                     <h3>{index + 1}. {question.question}</h3>
-                    <p><strong>Your answer:</strong> {selected?.label ?? "No answer"}</p>
-                    <p><strong>{answer?.isCorrect ? "Correct" : "Not quite"}</strong></p>
+                    <p><strong>Deine Antwort:</strong> {selected?.label ?? "Keine Antwort"}</p>
+                    <p><strong>{answer?.isCorrect ? "Richtig" : "Leider nicht richtig"}</strong></p>
                     <p>{answer?.isCorrect ? question.correctMessage : question.incorrectMessage}</p>
                     {answer?.isCorrect && question.feedback && <p>{question.feedback}</p>}
-                    {!answer?.isCorrect && question.hint && <p><strong>Hint:</strong> {question.hint}</p>}
+                    {!answer?.isCorrect && question.hint && <p><strong>Hinweis:</strong> {question.hint}</p>}
                     {!answer?.isCorrect && (
                       <details className="decision-answer-reveal">
-                        <summary>Show answer</summary>
+                        <summary>Antwort anzeigen</summary>
                         <p>{correctOptions.map((option) => option.label).join(", ")}</p>
                         {question.feedback && <p>{question.feedback}</p>}
                       </details>
@@ -116,17 +117,17 @@ export function DecisionRoom() {
             <div className="decision-actions">
               {correctCount < questions.length && (
                 <button className="decision-button decision-button--secondary" onClick={retryQuiz}>
-                  Retry quiz
+                  Quiz wiederholen
                 </button>
               )}
               <button className="decision-button decision-button--primary" onClick={returnToHeadquarters}>
-                Back to Headquarters
+                Zurück zur Zentrale
               </button>
             </div>
           </div>
         ) : (
           <div className="decision-question-container">
-            <p className="decision-progress-counter">Question {currentQuestionIndex + 1} of {questions.length}</p>
+            <p className="decision-progress-counter">Frage {currentQuestionIndex + 1} von {questions.length}</p>
             <fieldset className="decision-options">
               <legend className="decision-question">{currentQuestion.question}</legend>
               {currentQuestion.options.map((option) => (
@@ -144,7 +145,7 @@ export function DecisionRoom() {
             </fieldset>
             <div className="decision-actions">
               <button className="decision-button decision-button--primary" onClick={handleSubmit} disabled={!selectedAnswer}>
-                {currentQuestionIndex === questions.length - 1 ? "See results" : "Next question"}
+                {currentQuestionIndex === questions.length - 1 ? "Ergebnisse anzeigen" : "Nächste Frage"}
               </button>
             </div>
           </div>

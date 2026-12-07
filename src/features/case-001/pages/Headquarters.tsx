@@ -43,12 +43,12 @@ export function Headquarters() {
       <div className="hub-desk">
         <section className="hub-tasks" aria-labelledby="hub-case-tasks-title">
           <p>Aufgabe des Cases:</p>
-
+          <br/>
           <div className="hub-tasks-list">
             <button className="hub-task-item" onClick={openFactSheet}>
               <span className="hub-task-number">1</span>
               <div className="hub-task-content">
-                <h3>Read the fact sheet</h3>
+                <h3>Lese das Fact Sheet</h3>
                 <p>Das Thema Scheinkorrelation kompakt erklärt.</p>
               </div>
             </button>
@@ -56,7 +56,7 @@ export function Headquarters() {
             <button className="hub-task-item" onClick={openVariablePicker}>
               <span className="hub-task-number">2</span>
               <div className="hub-task-content">
-                <h3>Explore the data</h3>
+                <h3>Erkunde die Daten</h3>
                 <p>Simulierte Daten im Detail ansehen.</p>
               </div>
             </button>
@@ -64,7 +64,7 @@ export function Headquarters() {
             <button className="hub-task-item" onClick={openEffectExplorer}>
               <span className="hub-task-number">3</span>
               <div className="hub-task-content">
-                <h3>Analyze relationships</h3>
+                <h3>Analysiere Zusammenhänge grafisch</h3>
                 <p>Zusammenhänge und Korrelationen zwischen Variablen analysieren.</p>
               </div>
             </button>
@@ -72,7 +72,7 @@ export function Headquarters() {
             <button className="hub-task-item" onClick={openRegressionExplorer}>
               <span className="hub-task-number">4</span>
               <div className="hub-task-content">
-                <h3>Test for confounding</h3>
+                <h3>Teste die Konfundierung</h3>
                 <p>Den Einfluss konfundierender Drittvariablen testen.</p>
               </div>
             </button>
@@ -81,7 +81,7 @@ export function Headquarters() {
               <span className="hub-task-number">5</span>
               <div className="hub-task-content">
                 <h3>Quiz</h3>
-                <p>Erworbenes Wissen mit Quizfragen prüfen.</p>
+                <p>Prüfe das erworbene Wissen mit Quizfragen.</p>
               </div>
             </button>
           </div>

@@ -23,7 +23,7 @@ export interface InvestigationDataset {
 export const datasets: InvestigationDataset[] = [
   {
     id: "confounder-dataset",
-    title: "Digitale Ausstattung und Mathematikleistung",
+    title: "Digitale Ausstattung und Schulleistung",
     observations: confounderData as DatasetObservation[],
   },
 ];

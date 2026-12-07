@@ -1,8 +1,8 @@
+
 import { useState } from "react";
 import { ArrowLeft, TrendingUp } from "lucide-react";
 import { motion } from "motion/react";
 import CaseIntroButton from "../CaseIntroButton";
-
 
 import { variableLabels } from "../components/investigation/variables";
 import { cases } from "../data/cases";
@@ -14,23 +14,23 @@ type ConfoundrKey = "social_index" | "school_size" | "teacher_experience" | "sch
 const controlVariables: Record<ConfoundrKey, { label: string; reason: string }> = {
   social_index: {
     label: variableLabels.social_index,
-    reason: "A school's social context may be related to both its resources and its students' results.",
+    reason: "Das soziale Umfeld einer Schule kann sowohl mit ihren verfügbaren Ressourcen als auch mit den Leistungen ihrer Schülerinnen und Schüler zusammenhängen.",
   },
   school_size: {
     label: variableLabels.school_size,
-    reason: "School size may be related to both available devices and learning conditions.",
+    reason: "Die Schulgröße kann sowohl mit der Anzahl verfügbarer digitaler Geräte als auch mit den Lernbedingungen zusammenhängen.",
   },
   teacher_experience: {
     label: variableLabels.teacher_experience,
-    reason: "Teacher experience may be related to how schools use resources and to student performance.",
+    reason: "Die Berufserfahrung der Lehrkräfte kann sowohl mit der Nutzung schulischer Ressourcen als auch mit den Leistungen der Schülerinnen und Schüler zusammenhängen.",
   },
   school_type: {
     label: "Schultyp",
-    reason: "Different school types may differ in both their resources and their student populations.",
+    reason: "Verschiedene Schultypen können sich sowohl hinsichtlich ihrer Ressourcen als auch hinsichtlich ihrer Schülerschaft unterscheiden.",
   },
   social_group: {
     label: "Soziale Gruppe",
-    reason: "Social groups may differ in both access to resources and learning opportunities.",
+    reason: "Soziale Gruppen können sich sowohl beim Zugang zu Ressourcen als auch bei den Lernmöglichkeiten unterscheiden.",
   },
 };
 
@@ -69,14 +69,14 @@ export function RegressionExplorer() {
     return (
       <main className="headquarters">
         <button className="back-button" onClick={returnToHeadquarters}>
-          <ArrowLeft size={16} /> BACK
+          <ArrowLeft size={16} /> ZURÜCK
         </button>
-        <p>Investigation not found.</p>
+        <p>Untersuchungsfall nicht gefunden.</p>
       </main>
     );
   }
 
-  // Every comparison uses the same unadjusted baseline.
+  // Jeder Vergleich verwendet dasselbe unkorrigierte Ausgangsmodell.
   const unadjusted = regressionResultsData.social_index.unadjusted;
   const results: RegressionResults | null = selectedConfounder
     ? regressionResultsData[selectedConfounder]
@@ -90,39 +90,41 @@ export function RegressionExplorer() {
       exit={{ opacity: 0, y: -12 }}
     >
       <button className="back-button" onClick={returnToHeadquarters}>
-        <ArrowLeft size={16} /> HEADQUARTERS
+        <ArrowLeft size={16} /> HAUPTQUARTIER
       </button>
 
       <header className="evidence-heading">
-        <span className="eyebrow">CASE #{gameCase.number} / REGRESSION ANALYSIS</span>
-        <h1>Regression Explorer</h1>
-        <p>Investigate whether other factors change the observed relationship.</p>
+        <span className="eyebrow">FALL #{gameCase.number} / REGRESSIONSANALYSE</span>
+        <h1>Regression untersuchen</h1>
+        <p>Untersuche, ob andere Einflussfaktoren den beobachteten Zusammenhang verändern.</p>
       </header>
 
-      <section className="regression-workspace" aria-label="Regression analysis">
+      <section className="regression-workspace" aria-label="Regressionsanalyse">
         <div className="regression-layout">
-          <aside className="regression-controls" aria-label="Regression controls and statistics">
+          <aside className="regression-controls" aria-label="Regressionssteuerung und Statistiken">
             <div className="regression-variables">
-              <h2>Adjust the model</h2>
+              <h2>Modell anpassen</h2>
               <div className="model-explanation">
                 <p>
-                  This regression estimates how mathematics scores vary with digital devices per 100
-                  students, the relationship at the heart of this case.
+                  Diese Regression untersucht, wie die Mathematikleistungen mit der Anzahl digitaler
+                  Geräte pro 100 Schülerinnen und Schüler zusammenhängen. Dieser Zusammenhang steht
+                  im Mittelpunkt dieses Untersuchungsfalls.
                 </p>
                 <p>
-                  Start without a control, then add a potential confounder to compare the estimates.
-                  A change can suggest an alternative explanation, but it does not prove causation.
+                  Beginne ohne Kontrollvariable und füge anschließend einen möglichen Störfaktor hinzu,
+                  um die Schätzwerte zu vergleichen. Eine Veränderung kann auf eine alternative
+                  Erklärung hindeuten, beweist jedoch keinen kausalen Zusammenhang.
                 </p>
               </div>
               <div>
-                <label htmlFor="confounder-select">Control for</label>
+                <label htmlFor="confounder-select">Kontrollvariable berücksichtigen</label>
                 <select
                   id="confounder-select"
                   value={selectedConfounder}
                   onChange={(e) => setSelectedConfounder(e.target.value as ConfoundrKey | "")}
                   className="confounder-select"
                 >
-                  <option value="">No control</option>
+                  <option value="">Keine Kontrollvariable</option>
                   {(Object.keys(controlVariables) as ConfoundrKey[]).map((key) => (
                     <option key={key} value={key}>{controlVariables[key].label}</option>
                   ))}
@@ -130,53 +132,60 @@ export function RegressionExplorer() {
               </div>
               <div className="confounder-info">
                 {selectedConfounder ? (
-                  <p>{controlVariables[selectedConfounder].reason} Compare the adjusted estimate with the unadjusted one.</p>
+                  <p>
+                    {controlVariables[selectedConfounder].reason}
+                    {" "}Vergleiche den angepassten Schätzwert mit dem ursprünglichen Schätzwert.
+                  </p>
                 ) : (
-                  <p>The unadjusted model includes only digital devices. Choose a control to explore another possible explanation.</p>
+                  <p>
+                    Das ursprüngliche Modell berücksichtigt ausschließlich die Anzahl digitaler
+                    Geräte. Wähle eine Kontrollvariable aus, um eine weitere mögliche Erklärung
+                    zu untersuchen.
+                  </p>
                 )}
               </div>
             </div>
             <div className="regression-stats-panel">
                 <div className="stat-block">
-                  <h3>Unadjusted Model</h3>
-                  <p className="stat-label">Coefficient</p>
+                  <h3>Ursprüngliches Modell</h3>
+                  <p className="stat-label">Regressionskoeffizient</p>
                   <p className="stat-value">{unadjusted.estimate.toFixed(4)}</p>
-                  <p className="stat-label">95% CI</p>
+                  <p className="stat-label">95-%-Konfidenzintervall</p>
                   <p className="stat-value ci">
                     [{unadjusted.conf_low.toFixed(4)}, {unadjusted.conf_high.toFixed(4)}]
                   </p>
-                  <p className="stat-label">p-value</p>
+                  <p className="stat-label">p-Wert</p>
                   <p className={`stat-value ${unadjusted.p_value < 0.05 ? "significant" : ""}`}>
                     {unadjusted.p_value.toFixed(4)}
                     {unadjusted.p_value < 0.05 ? " *" : ""}
                   </p>
-                  <p className="stat-label">R²</p>
+                  <p className="stat-label">Bestimmtheitsmaß (R²)</p>
                   <p className="stat-value">{unadjusted.r_squared.toFixed(3)}</p>
                 </div>
 
                 {results && (
                 <div className="stat-block">
-                  <h3>Adjusted Model</h3>
-                  <p className="stat-label">Coefficient</p>
+                  <h3>Kontrolliertes Modell</h3>
+                  <p className="stat-label">Regressionskoeffizient</p>
                   <p className="stat-value">{results.adjusted.estimate.toFixed(4)}</p>
-                  <p className="stat-label">95% CI</p>
+                  <p className="stat-label">95-%-Konfidenzintervall</p>
                   <p className="stat-value ci">
                     [{results.adjusted.conf_low.toFixed(4)}, {results.adjusted.conf_high.toFixed(4)}]
                   </p>
-                  <p className="stat-label">p-value</p>
+                  <p className="stat-label">p-Wert</p>
                   <p className={`stat-value ${results.adjusted.p_value < 0.05 ? "significant" : ""}`}>
                     {results.adjusted.p_value.toFixed(4)}
                     {results.adjusted.p_value < 0.05 ? " *" : ""}
                   </p>
-                  <p className="stat-label">R²</p>
+                  <p className="stat-label">Bestimmtheitsmaß (R²)</p>
                   <p className="stat-value">{results.adjusted.r_squared.toFixed(3)}</p>
                 </div>
                 )}
 
                 {results && selectedConfounder && (
                 <div className="stat-block confounding">
-                  <h3>Comparing the models</h3>
-                  <p className="stat-label">Coefficient Change</p>
+                  <h3>Modellvergleich</h3>
+                  <p className="stat-label">Veränderung des Koeffizienten</p>
                   <p
                     className={`stat-value ${
                       results.confounding.coefficient_change_percent > 0 ? "positive" : "negative"
@@ -185,7 +194,7 @@ export function RegressionExplorer() {
                     {results.confounding.coefficient_change_percent > 0 ? "+" : ""}
                     {results.confounding.coefficient_change_percent.toFixed(1)}%
                   </p>
-                  <p className="stat-label">Size of change</p>
+                  <p className="stat-label">Ausmaß der Veränderung</p>
                   <p className={`stat-value ${results.confounding.interpretation.toLowerCase()}`}>
                     {results.confounding.interpretation}
                   </p>
@@ -205,8 +214,8 @@ export function RegressionExplorer() {
           <div className="regression-results">
             <div className="regression-chart-heading">
               <div>
-                <h2>{results ? "Coefficient comparison" : "Unadjusted coefficient"}</h2>
-                <p>Association between digital devices and math performance</p>
+                <h2>{results ? "Vergleich der Koeffizienten" : "Unkorrigierter Koeffizient"}</h2>
+                <p>Zusammenhang zwischen digitalen Geräten und Mathematikleistungen</p>
               </div>
               <TrendingUp size={22} aria-hidden="true" />
             </div>
@@ -214,21 +223,21 @@ export function RegressionExplorer() {
             <div className="coefficient-plot-container">
               <DotAndWhiskerPlot unadjusted={unadjusted} adjusted={results?.adjusted} />
             </div>
+            <br/>
+            <CaseIntroButton
+              onClick={openDecisionRoom}
+              >
+              Zum Quiz
+            </CaseIntroButton>
           </div>
         </div>
       </section>
-
-      <CaseIntroButton
-        onClick={openDecisionRoom}
-      >
-        Zum Quiz
-        </CaseIntroButton>
     </motion.main>
   );
 }
 
 // ============================================================
-// Dot-and-Whisker Plot Component
+// Punkt-Konfidenzintervall-Diagramm
 // ============================================================
 
 function DotAndWhiskerPlot({
@@ -252,14 +261,14 @@ function DotAndWhiskerPlot({
   return (
     <div className="dot-whisker-plot">
       <div className="plot-legend" aria-hidden="true">
-        <span><i className="legend-unadjusted" /> Unadjusted</span>
-        {adjusted && <span><i className="legend-adjusted" /> Adjusted</span>}
-        <span><i className="legend-zero" /> No effect</span>
+        <span><i className="legend-unadjusted" /> Unkorrigiert</span>
+        {adjusted && <span><i className="legend-adjusted" /> Kontrolliert</span>}
+        <span><i className="legend-zero" /> Kein Effekt</span>
       </div>
       <svg
         viewBox="0 0 600 270"
         role="img"
-        aria-label={`Regression coefficients with 95% confidence intervals. Unadjusted: ${unadjusted.estimate.toFixed(4)}, interval ${unadjusted.conf_low.toFixed(4)} to ${unadjusted.conf_high.toFixed(4)}.${adjusted ? ` Adjusted: ${adjusted.estimate.toFixed(4)}, interval ${adjusted.conf_low.toFixed(4)} to ${adjusted.conf_high.toFixed(4)}.` : ""}`}
+        aria-label={`Regressionskoeffizienten mit 95-%-Konfidenzintervallen. Unkorrigiert: ${unadjusted.estimate.toFixed(4)}, Intervall ${unadjusted.conf_low.toFixed(4)} bis ${unadjusted.conf_high.toFixed(4)}.${adjusted ? ` Kontrolliert: ${adjusted.estimate.toFixed(4)}, Intervall ${adjusted.conf_low.toFixed(4)} bis ${adjusted.conf_high.toFixed(4)}.` : ""}`}
       >
         {[minVal, (minVal + maxVal) / 2, maxVal].map((val, i) => (
           <line
@@ -325,13 +334,13 @@ function DotAndWhiskerPlot({
           </g>
         ))}
       </svg>
-      <p className="plot-caption">Regression coefficient and 95% confidence interval</p>
+      <p className="plot-caption">Regressionskoeffizient und 95-%-Konfidenzintervall</p>
     </div>
   );
 }
 
 // ============================================================
-// Utility Functions
+// Hilfsfunktionen
 // ============================================================
 
 function getConfoundingExplanation(
@@ -345,14 +354,14 @@ function getConfoundingExplanation(
 
   if (Math.abs(changePercent) > 50) {
     if (signFlipped) {
-      return `The estimated association reverses direction after controlling for ${confLabel}. This substantial change suggests the original relationship may be confounded, but does not establish a causal effect.`;
+      return `Der geschätzte Zusammenhang kehrt seine Richtung um, nachdem für ${confLabel} kontrolliert wurde. Diese erhebliche Veränderung deutet darauf hin, dass der ursprüngliche Zusammenhang durch einen Störfaktor beeinflusst sein könnte. Sie belegt jedoch keinen kausalen Effekt.`;
     }
-    return `The estimate changes substantially (${Math.abs(changePercent).toFixed(1)}%) after controlling for ${confLabel}. This suggests the original association may be confounded, but does not establish why.`;
+    return `Der Schätzwert verändert sich deutlich (${Math.abs(changePercent).toFixed(1)}%), nachdem für ${confLabel} kontrolliert wurde. Dies deutet darauf hin, dass der ursprüngliche Zusammenhang durch einen Störfaktor beeinflusst sein könnte. Die Ursache dafür ist damit jedoch nicht geklärt.`;
   }
 
   if (Math.abs(changePercent) > 20) {
-    return `The estimate changes moderately (${Math.abs(changePercent).toFixed(1)}%) after controlling for ${confLabel}. Consider what else might explain the association.`;
+    return `Der Schätzwert verändert sich mäßig (${Math.abs(changePercent).toFixed(1)}%), nachdem für ${confLabel} kontrolliert wurde. Überlege, welche weiteren Faktoren den beobachteten Zusammenhang erklären könnten.`;
   }
 
-  return `The estimate remains largely unchanged (${Math.abs(changePercent).toFixed(1)}%) after controlling for ${confLabel}. This alone does not rule out other explanations.`;
+  return `Der Schätzwert bleibt weitgehend unverändert (${Math.abs(changePercent).toFixed(1)}%), nachdem für ${confLabel} kontrolliert wurde. Das allein schließt andere mögliche Erklärungen jedoch nicht aus.`;
 }
