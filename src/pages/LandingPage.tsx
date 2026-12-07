@@ -1,16 +1,15 @@
 
 import { Link } from "react-router-dom";
-import { Box, Map, BookCheck, Settings, ChartColumnBig, Rocket, Lightbulb, GraphHub, Search } from "lucide-react";
+import { Box, Map, BookCheck, Settings, ChartColumnBig, Rocket, Lightbulb, Search } from "lucide-react";
 import "../styles/landing.css";
 
 
 
 const featureLinks = [
-  { label: "Explore", path: "/retention", icon: ChartColumnBig, description: "Beispiel App" },
-  { label: "Case 001", path: "/cases/001", icon: Search, description: "Digitale Ausstattung und Mathematikleistung untersuchen." },
-  { label: "Learn", path: "/learning-path", icon: Map, description: "Beispiel Roadmap" },
-  { label: "Connect", path: "/.", icon: GraphHub, description: "Example Button" },
-  { label: "Settings", path: "/settings", icon: Settings, description: "Example Page" }
+  { label: "Explore", path: "/retention", icon: ChartColumnBig, description: "Beispiel Dashboard aus einer anderen App" },
+  { label: "Invest", path: "/cases/001", icon: Search, description: "Beispiel Case: Scheinkorrelation" },
+  { label: "Learn", path: "/learning-path", icon: Map, description: "Beispiel Data Literacy Roadmap" },
+  { label: "Settings", path: "/settings", icon: Settings, description: "Restore Page" }
 ];
 
 const benefits = [
@@ -18,19 +17,19 @@ const benefits = [
     icon: <Lightbulb />,
     number: "01 / LERNEN",
     title: "Learning by Doing",
-    description: "Lernen mit echten Apps."
+    description: "Lernen mit echten Dashboard und Apps."
   },
   {
     icon: <Box />,
     number: "02 / ENTDECKEN",
     title: "Safe Sandbox",
-    description: "App Inhalte in einer geschützten Umgebung entdecken."
+    description: "App Inhalte in einer sicheren Umgebung entdecken."
   },
   {
     icon: <BookCheck />,
     number: "03 / ENTWICKELN",
-    title: "Apps, Roadmap, Knowledge Hubs?",
-    description: "Dash und Fortbildungen zur DGQE gemeinsam entwickeln."
+    title: "Apps, Roadmap, Use Cases?",
+    description: "Dash und Fortbildungen zur DGQE entwickeln."
   },
   {
     icon: <Rocket />,
@@ -55,16 +54,17 @@ export default function LandingPage() {
             <span className="mfe-academy-landing-note-icon">✓</span>
             <span>Fortbildungsinhalte für Dash.</span>
           </div>
-
-          <div className="mfe-academy-landing-actions">
-            <Link
-              to="/learning-path"
-              className="mfe-academy-landing-start"
-            >
-              Starten
-            </Link>
-          </div>
-        </div>
+          {/*
+<div className="mfe-academy-landing-actions">
+  <Link
+    to="/learning-path"
+    className="mfe-academy-landing-start"
+  >
+    Starten
+  </Link>
+</div>
+*/}
+</div>
 
         <div className="mfe-academy-landing-benefits-visual">
           {benefits.map((benefit, index) => (
