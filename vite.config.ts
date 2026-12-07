@@ -15,8 +15,7 @@ export default defineConfig({
         './AcademyApp': './src/AcademyApp.tsx',
       },
 
-      shared: ['react', 'react-dom']
-
+      shared: ['react', 'react-dom'],
     }),
   ],
 

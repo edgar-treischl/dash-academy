@@ -8,12 +8,14 @@ import ModulePage from "../pages/ModulePage";
 import LessonPage from "../pages/LessonPage";
 import SettingsPage from "../pages/SettingsPage";
 import RetentionPage from "../pages/RetentionPage";
+import ErrorPage from "../pages/ErrorPage";
 import Case001Page from "../features/case-001/Case001Page";
 
 export const routes: RouteObject[] = [
   {
     path: "/",
     element: <AppLayout />,
+    errorElement: <ErrorPage />,
     children: [
       {
         index: true,
