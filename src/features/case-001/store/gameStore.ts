@@ -22,20 +22,21 @@ interface GameState {
 }
 
 // Wrap localStorage access to handle MFE context issues
-const createSafeStorage = (): Storage => {
+const createSafeStorage = () => {
   return {
     getItem: (name: string) => {
       try {
         const item = localStorage?.getItem(name);
-        return item;
+        if (!item) return null;
+        return JSON.parse(item);
       } catch (error) {
         console.warn(`localStorage access denied for "${name}":`, error);
         return null;
       }
     },
-    setItem: (name: string, value: string) => {
+    setItem: (name: string, value: unknown) => {
       try {
-        localStorage?.setItem(name, value);
+        localStorage?.setItem(name, JSON.stringify(value));
       } catch (error) {
         console.warn(`localStorage write denied for "${name}":`, error);
       }
@@ -47,22 +48,6 @@ const createSafeStorage = (): Storage => {
         console.warn(`localStorage delete denied for "${name}":`, error);
       }
     },
-    clear: () => {
-      try {
-        localStorage?.clear();
-      } catch (error) {
-        console.warn(`localStorage clear denied:`, error);
-      }
-    },
-    key: (index: number) => {
-      try {
-        return localStorage?.key(index) ?? null;
-      } catch (error) {
-        console.warn(`localStorage key access denied:`, error);
-        return null;
-      }
-    },
-    length: 0,
   };
 };
 
@@ -105,8 +90,10 @@ export const useGameStore = create<GameState>()(
     }),
     {
       name: "dash-academy-case-001",
-      storage: createSafeStorage(),
-      partialize: (state) => ({ progressByCase: state.progressByCase }),
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      storage: createSafeStorage() as any,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      partialize: (state) => ({ progressByCase: state.progressByCase }) as any,
     },
   ),
 );
