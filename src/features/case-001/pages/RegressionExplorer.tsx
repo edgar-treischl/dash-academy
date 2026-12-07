@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { ArrowLeft, TrendingUp } from "lucide-react";
 import { motion } from "motion/react";
+import CaseIntroButton from "../CaseIntroButton";
+
 
 import { variableLabels } from "../components/investigation/variables";
 import { cases } from "../data/cases";
@@ -57,6 +59,8 @@ interface RegressionResults {
 export function RegressionExplorer() {
   const selectedCaseId = useGameStore((state) => state.selectedCaseId);
   const returnToHeadquarters = useGameStore((state) => state.returnToHeadquarters);
+  const openDecisionRoom = useGameStore((state) => state.openDecisionRoom);
+
   const gameCase = cases.find((item) => item.id === selectedCaseId);
 
   const [selectedConfounder, setSelectedConfounder] = useState<ConfoundrKey | "">("");
@@ -213,6 +217,12 @@ export function RegressionExplorer() {
           </div>
         </div>
       </section>
+
+      <CaseIntroButton
+        onClick={openDecisionRoom}
+      >
+        Zum Quiz
+        </CaseIntroButton>
     </motion.main>
   );
 }

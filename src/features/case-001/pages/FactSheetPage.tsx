@@ -4,6 +4,8 @@ import { motion } from "motion/react";
 import { Scatterplot } from "../components/investigation/Scatterplot";
 import { datasets } from "../data/datasets";
 import { useGameStore } from "../store/gameStore";
+import CaseIntroButton from "../CaseIntroButton";
+
 
 export function FactSheet() {
   const returnToHeadquarters = useGameStore((state) => state.returnToHeadquarters);
@@ -171,9 +173,11 @@ export function FactSheet() {
         </div>
       </section>
 
-      <button className="primary-button" onClick={openVariablePicker}>
-        Daten untersuchen
-      </button>
+      <CaseIntroButton
+        onClick={openVariablePicker}
+      >
+        Zum Datenexplorer
+        </CaseIntroButton>
     </motion.main>
   );
 }

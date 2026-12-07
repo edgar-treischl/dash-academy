@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { ArrowLeft, ChartScatter } from "lucide-react";
 import { motion } from "motion/react";
+import CaseIntroButton from "../CaseIntroButton";
+
 
 import { Scatterplot } from "../components/investigation/Scatterplot";
 import { StratifiedScatterplot } from "../components/investigation/StratifiedScatterplot";
@@ -226,9 +228,11 @@ export function EffectExplorer() {
               {chartData.length} school observations. Axes are scaled to the data and may not start at zero.
             </p>
 
-            <button className="next-button" onClick={openRegressionExplorer}>
-              Next: Regression Analysis →
-            </button>
+                  <CaseIntroButton
+        onClick={openRegressionExplorer}
+      >
+        Konfundierung prüfen
+        </CaseIntroButton>
           </div>
         </div>
       </section>

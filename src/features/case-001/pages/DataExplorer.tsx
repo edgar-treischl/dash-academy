@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { ArrowLeft, BarChart3 } from "lucide-react";
 import { motion } from "motion/react";
+import CaseIntroButton from "../CaseIntroButton";
+
 
 import { HistogramComponent } from "../components/investigation/HistogramComponent";
 import { BoxplotComponent } from "../components/investigation/BoxplotComponent";
@@ -12,6 +14,7 @@ import { useGameStore } from "../store/gameStore";
 export function DataExplorer() {
   const selectedCaseId = useGameStore((state) => state.selectedCaseId);
   const returnToHeadquarters = useGameStore((state) => state.returnToHeadquarters);
+  const openEffectExplorer = useGameStore((state) => state.openEffectExplorer);
   const gameCase = cases.find((item) => item.id === selectedCaseId);
   const dataset = datasets.find((item) => item.id === gameCase?.datasetId);
 
@@ -123,7 +126,17 @@ export function DataExplorer() {
                 dataLabel={variableLabels[selectedVariable]}
                 dataUnit={variableUnits[selectedVariable]}
               />
+
+                    <CaseIntroButton
+        onClick={openEffectExplorer}
+      >
+        Zu den Zusammenhängen
+        </CaseIntroButton>
+              
             </div>
+            
+
+            
 
             <details className="chart-data">
               <summary>View all data</summary>

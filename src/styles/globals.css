@@ -2003,3 +2003,30 @@
 .mfe-academy .mfe-academy-settings-option input {
   cursor: pointer;
 }
+
+
+.case-intro-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  background: var(--noir-accent);
+  color: var(--noir-surface);
+  border: none;
+  border-radius: 4px;
+  font: 11px var(--font-mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 200ms;
+}
+
+.case-intro-cta:hover {
+  background: #d97c3e;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(214, 139, 72, 0.25);
+}
+
+.case-intro-cta:active {
+  transform: translateY(0);
+}
