@@ -1,0 +1,2264 @@
+.mfe-academy .game-shell {
+  --noir-bg: #ffffff;
+  --noir-surface: #ffffff;
+  --noir-panel: #ffffff;
+  --noir-border: #c5d0d2;
+  --noir-paper: #f7f3e9;
+  --noir-ink: #252a2d;
+  --noir-muted: #59676b;
+  --noir-accent: #0098D4;
+  --noir-accent-dark: #00698e;
+  --noir-accent-hover: #1aa9e0;
+  --font-sans: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --font-display: 'Playfair Display', serif;
+
+  font-family: var(--font-sans);
+  color: var(--noir-ink);
+  background: var(--noir-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+.mfe-academy .game-shell * {
+  box-sizing: border-box;
+}
+
+ {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.mfe-academy .game-shell button {
+  font: inherit;
+}
+
+.mfe-academy .game-shell {
+  min-height: 100vh;
+  background: var(--noir-bg);
+}
+
+.mfe-academy .game-shell .headquarters,
+.mfe-academy .game-shell .briefing {
+  max-width: 1280px;
+  margin: auto;
+  padding: 32px 48px;
+}
+
+.mfe-academy .game-shell .topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 32px;
+  padding-bottom: 25px;
+  border-bottom: 1px solid var(--noir-border);
+}
+
+.mfe-academy .game-shell .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 13px var(--font-mono);
+  letter-spacing: 2px;
+  border: none;
+  background: none;
+  color: var(--noir-ink);
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.2s ease;
+}
+
+.mfe-academy .game-shell .brand:hover {
+  opacity: 0.7;
+}
+
+.mfe-academy .game-shell .brand svg {
+  color: var(--noir-accent);
+}
+
+.mfe-academy .game-shell .division,
+.mfe-academy .game-shell .eyebrow,
+.mfe-academy .game-shell .case-count {
+  color: var(--noir-accent-dark);
+  font: 10px var(--font-mono);
+  letter-spacing: 1.5px;
+}
+
+.mfe-academy .game-shell .back-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 0 30px;
+  border: 0;
+  background: none;
+  color: var(--noir-accent-dark);
+  font: 11px var(--font-mono);
+  cursor: pointer;
+}
+
+.mfe-academy .game-shell .primary-button {
+  margin-top: 25px;
+  padding: 17px 25px;
+  border: 0;
+  background: var(--noir-accent);
+  color: var(--noir-ink);
+  font: 11px var(--font-mono);
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.mfe-academy .game-shell .primary-button:hover {
+  background: var(--noir-accent-hover);
+}
+
+.mfe-academy .game-shell .evidence-heading {
+  padding: 35px 0;
+}
+
+.mfe-academy .game-shell .evidence-heading h1 {
+  margin: 12px 0;
+  font: 48px var(--font-display);
+}
+
+.mfe-academy .game-shell .evidence-heading p {
+  color: var(--noir-muted);
+}
+
+.mfe-academy .game-shell button:focus-visible,
+.mfe-academy .game-shell select:focus-visible,
+.mfe-academy .game-shell textarea:focus-visible {
+  outline: 2px solid var(--noir-accent);
+  outline-offset: 4px;
+}
+
+@media (max-width: 650px) {
+  .mfe-academy .game-shell .headquarters,
+  .mfe-academy .game-shell .briefing {
+    padding: 22px 18px;
+  }
+
+  .mfe-academy .game-shell .topbar {
+    padding-top: 22px;
+  }
+
+  .mfe-academy .game-shell .division {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mfe-academy .game-shell *,
+  .mfe-academy .game-shell *::before,
+  .mfe-academy .game-shell *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.mfe-academy .game-shell .hub-back {
+  padding: 28px 0 10px;
+}
+
+.mfe-academy .game-shell .hub-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 0 34px;
+}
+
+.mfe-academy .game-shell .hub-heading h1 {
+  margin: 12px 0;
+  font: 500 clamp(38px, 5vw, 62px)/1.1 var(--font-display);
+}
+
+.mfe-academy .game-shell .hub-heading p {
+  max-width: 520px;
+  margin: 0;
+  color: var(--noir-muted);
+  line-height: 1.7;
+}
+
+.mfe-academy .game-shell .hub-status {
+  flex-shrink: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--noir-accent);
+  color: var(--noir-accent-dark);
+  font: 10px var(--font-mono);
+  letter-spacing: 1px;
+}
+
+.mfe-academy .game-shell .hub-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  border: none;
+  background: #fff;
+  box-shadow: none;
+}
+
+.mfe-academy .game-shell .hub-case-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: clamp(26px, 4vw, 40px);
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.mfe-academy .game-shell .hub-case-image img {
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.mfe-academy .game-shell .hub-tasks {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(26px, 4vw, 40px);
+  border: none;
+  background: #fff;
+  color: #111;
+  box-shadow: none;
+}
+
+.mfe-academy .game-shell .hub-tasks h2 {
+  margin: 0 0 32px;
+  font: 500 clamp(30px, 3vw, 42px)/1.15 var(--font-display);
+  letter-spacing: -0.035em;
+}
+
+.mfe-academy .game-shell .hub-tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.mfe-academy .game-shell .hub-task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.mfe-academy .game-shell .hub-task-item:hover {
+  opacity: 0.8;
+}
+
+.mfe-academy .game-shell .hub-task-number {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 2px solid var(--noir-accent);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--noir-accent);
+  font: 600 18px var(--font-mono);
+  letter-spacing: 0.05em;
+}
+
+.mfe-academy .game-shell .hub-task-content {
+  flex: 1;
+}
+
+.mfe-academy .game-shell .hub-task-content h3 {
+  margin: 0 0 8px;
+  font: 500 20px/1.2 var(--font-display);
+}
+
+.mfe-academy .game-shell .hub-task-content p {
+  margin: 0;
+  color: #111;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.mfe-academy .game-shell .hub-case-intro {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(26px, 4vw, 40px);
+  border: none;
+  border-right: 1px solid #9a9184;
+  background: #fff;
+  color: #111;
+  box-shadow: none;
+}
+
+.mfe-academy .game-shell .hub-case-intro h2 {
+  margin: 0 0 20px;
+  font: 500 clamp(30px, 3vw, 42px)/1.15 var(--font-display);
+  letter-spacing: -0.035em;
+}
+
+.mfe-academy .game-shell .hub-case-description {
+  margin: 0;
+  color: #111;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.mfe-academy .game-shell .hub-file {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(26px, 4vw, 40px);
+  border: 1px solid #9a9184;
+  border-top: 6px double #9a9184;
+  background: #fff;
+  color: #111;
+  box-shadow: 0 4px 12px #0002;
+}
+
+.mfe-academy .game-shell .hub-file-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #111;
+  color: #111;
+  font: 11px var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.mfe-academy .game-shell .hub-file-label {
+  margin: 34px 0 12px;
+  color: #111;
+  font: 11px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mfe-academy .game-shell .hub-file h2 {
+  margin: 0;
+  font: 500 clamp(30px, 3vw, 42px)/1.15 var(--font-display);
+  letter-spacing: -0.035em;
+}
+
+.mfe-academy .game-shell .hub-file-subtitle {
+  margin: 8px 0 0;
+  color: #111;
+  font: italic 20px/1.4 var(--font-display);
+}
+
+.mfe-academy .game-shell .hub-file-rule {
+  margin: 24px 0;
+  border-top: 1px solid #111;
+}
+
+.mfe-academy .game-shell .hub-file-description {
+  margin: 0 0 32px;
+  color: #111;
+  font: 16px/1.85 var(--font-display);
+}
+
+.mfe-academy .game-shell .hub-file-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+  padding: 15px 0 0;
+  border: 0;
+  border-top: 1px solid #111;
+  background: transparent;
+  color: #111;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (max-width: 750px) {
+  .mfe-academy .game-shell .hub-desk {
+    grid-template-columns: 1fr;
+  }
+
+  .mfe-academy .game-shell .hub-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .mfe-academy .game-shell .hub-file-label {
+    margin-top: 30px;
+  }
+}
+
+.mfe-academy .game-shell .explorer-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, 250px) minmax(0, 1fr);
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.mfe-academy .game-shell .chart-controls {
+  padding-right: 24px;
+  border-right: 1px solid var(--noir-border);
+}
+
+.mfe-academy .game-shell .explorer-choice {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.mfe-academy .game-shell .explorer-choice legend,
+.mfe-academy .game-shell .explorer-variables h2 {
+  margin: 0 0 14px;
+  padding: 0;
+  color: var(--noir-ink);
+  font: 600 15px var(--font-sans);
+}
+
+.mfe-academy .game-shell .chart-controls .explorer-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 12px;
+  color: var(--noir-ink);
+  font: 14px var(--font-sans);
+  cursor: pointer;
+}
+
+.mfe-academy .game-shell .explorer-option input {
+  margin: 2px 0 0;
+  accent-color: var(--noir-accent);
+}
+
+.mfe-academy .game-shell .explorer-option small {
+  display: block;
+  margin-top: 4px;
+  color: var(--noir-muted);
+  font-size: 12px;
+}
+
+.mfe-academy .game-shell .explorer-variables {
+  margin-top: 28px;
+}
+
+.mfe-academy .game-shell .explorer-variables > div + div {
+  margin-top: 16px;
+}
+
+.mfe-academy .game-shell .explorer-variables label {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--noir-accent-dark);
+  font: 11px var(--font-mono);
+}
+
+.mfe-academy .game-shell .chart-controls select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--noir-border);
+  border-radius: 3px;
+  background: var(--noir-bg);
+  color: var(--noir-ink);
+  font: 14px var(--font-sans);
+}
+
+.mfe-academy .game-shell .chart-heading {
+  margin-top: 0;
+}
+
+.mfe-academy .game-shell .chart-heading-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.mfe-academy .game-shell .chart-heading h2 {
+  margin: 0;
+  color: var(--noir-ink);
+  font-size: 19px;
+}
+
+.mfe-academy .game-shell .chart-heading p {
+  margin: 8px 0 0;
+  color: var(--noir-muted);
+  font-size: 13px;
+}
+
+.mfe-academy .game-shell .chart-container {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  min-height: 450px;
+  display: flex;
+  flex-direction: column;
+}
+
+.mfe-academy .game-shell .chart-container.scatterplot-chart {
+  height: auto;
+}
+
+.mfe-academy .game-shell .chart-months {
+  margin: 16px 0 0;
+  color: var(--noir-muted);
+  font-size: 13px;
+}
+
+.mfe-academy .game-shell .chart-correlation {
+  margin: 24px 0 0;
+  padding: 20px 24px;
+  border-left: 3px solid var(--noir-accent);
+  background: var(--noir-panel);
+  color: var(--noir-ink);
+  min-width: 200px;
+  flex-shrink: 0;
+}
+
+.mfe-academy .game-shell .chart-correlation-label {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.mfe-academy .game-shell .chart-correlation-value {
+  margin: 0;
+  color: var(--noir-accent);
+  font: 400 clamp(36px, 5vw, 48px)/1.1 var(--font-mono);
+}
+
+.mfe-academy .game-shell .chart-correlation-unavailable {
+  margin: 0;
+  color: var(--noir-accent-dark);
+  font: 18px var(--font-mono);
+}
+
+.mfe-academy .game-shell .chart-correlation-note {
+  max-width: 55ch;
+  margin: 10px 0 0;
+  color: var(--noir-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.mfe-academy .game-shell .chart-data {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--noir-border);
+}
+
+.mfe-academy .game-shell .chart-data summary {
+  color: var(--noir-ink);
+  cursor: pointer;
+}
+
+.mfe-academy .game-shell .chart-data summary:focus-visible,
+.mfe-academy .game-shell .chart-controls input:focus-visible,
+.mfe-academy .game-shell .chart-controls select:focus-visible {
+  outline: 2px solid var(--noir-accent);
+  outline-offset: 4px;
+}
+
+.mfe-academy .game-shell .chart-table-scroll {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+.mfe-academy .game-shell .chart-data table {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--noir-ink);
+  font-size: 13px;
+  text-align: left;
+}
+
+.mfe-academy .game-shell .chart-data caption {
+  padding-bottom: 12px;
+  color: var(--noir-muted);
+  text-align: left;
+}
+
+.mfe-academy .game-shell .chart-data th,
+.mfe-academy .game-shell .chart-data td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--noir-border);
+  white-space: nowrap;
+}
+
+.mfe-academy .game-shell .chart-data thead th {
+  color: var(--noir-accent-dark);
+  font-weight: 500;
+}
+
+@media (max-width: 750px) {
+  .mfe-academy .game-shell .explorer-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .mfe-academy .game-shell .chart-controls {
+    padding: 0 0 24px;
+    border-right: 0;
+    border-bottom: 1px solid var(--noir-border);
+  }
+}
+
+/* View Mode Toggle */
+
+.mfe-academy .game-shell .explorer-view-mode {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--noir-border);
+}
+
+.mfe-academy .game-shell .explorer-view-mode label {
+  display: block;
+  margin: 0 0 12px;
+  color: var(--noir-accent-dark);
+  font: 11px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mfe-academy .game-shell .view-mode-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mfe-academy .game-shell .view-mode-btn {
+  padding: 10px 12px;
+  border: 1px solid var(--noir-border);
+  border-radius: 3px;
+  background: var(--noir-bg);
+  color: var(--noir-muted);
+  font: 13px var(--font-sans);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mfe-academy .game-shell .view-mode-btn:hover:not(:disabled) {
+  border-color: var(--noir-accent);
+  color: var(--noir-accent);
+  background: rgba(214, 139, 72, 0.08);
+}
+
+.mfe-academy .game-shell .view-mode-btn.active {
+  border-color: var(--noir-accent);
+  background: var(--noir-accent);
+  color: var(--noir-bg);
+  font-weight: 500;
+}
+
+.mfe-academy .game-shell .view-mode-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mfe-academy .game-shell .view-mode-btn:focus-visible {
+  outline: 2px solid var(--noir-accent);
+  outline-offset: 2px;
+}
+
+/* Stratified Charts */
+
+.mfe-academy .game-shell .stratified-chart {
+  height: auto;
+  min-height: auto;
+}
+
+.mfe-academy .game-shell .stratified-charts-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-bottom: 16px;
+}
+
+.mfe-academy .game-shell .stratified-chart-item {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.mfe-academy .game-shell .stratified-chart-item h3 {
+  margin: 0 0 12px;
+  color: var(--noir-ink);
+  font: 15px var(--font-sans);
+  font-weight: 600;
+}
+
+.mfe-academy .game-shell .stratified-chart-content {
+  position: relative;
+  width: 100%;
+  height: 450px;
+  flex: 1;
+}
+
+.mfe-academy .game-shell .stratified-chart-count {
+  margin: 12px 0 0;
+  color: var(--noir-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.mfe-academy .game-shell .chart-subheading {
+  margin: 12px 0 0 !important;
+  color: var(--noir-muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.mfe-academy .game-shell .explorer-info {
+  padding: 20px;
+  color: var(--noir-muted);
+  font-size: 14px;
+  text-align: center;
+  background: var(--noir-panel);
+  border-radius: 3px;
+}
+
+/* Color Legend */
+
+.mfe-academy .game-shell .chart-color-legend {
+  margin-top: 16px;
+  padding: 12px 0;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.mfe-academy .game-shell .legend-label {
+  margin: 0 0 8px;
+  color: var(--noir-muted);
+  font: 11px var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mfe-academy .game-shell .legend-gradient {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mfe-academy .game-shell .legend-gradient-bar {
+  height: 20px;
+  min-width: 200px;
+  flex: 1;
+  border: 1px solid var(--noir-border);
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    rgb(32, 10, 86) 0%,
+    rgb(43, 131, 147) 37.5%,
+    rgb(135, 189, 109) 75%,
+    rgb(253, 231, 36) 100%
+  );
+  min-height: 20px;
+}
+
+.mfe-academy .game-shell .legend-labels {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: 0;
+  padding: 4px 0 0;
+}
+
+.mfe-academy .game-shell .legend-value {
+  font-size: 11px;
+  color: var(--noir-muted);
+  font-family: var(--font-mono);
+  flex: 0 1 auto;
+}
+
+.mfe-academy .game-shell .decision-room {
+  min-height: 100vh;
+}
+
+.mfe-academy .game-shell .decision-panel {
+  position: relative;
+  overflow: hidden;
+  margin: 20px 0 30px;
+  padding: 32px;
+  border: 1px solid var(--noir-accent);
+  border-radius: 8px;
+  background: var(--noir-surface);
+}
+
+.mfe-academy .game-shell .decision-panel::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: var(--noir-accent);
+  content: "";
+}
+
+.mfe-academy .game-shell .decision-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.mfe-academy .game-shell .decision-progress {
+  flex: 1;
+}
+
+.mfe-academy .game-shell .decision-progress-counter {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--noir-accent-dark);
+  font: 11px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mfe-academy .game-shell .decision-progress-bar {
+  width: 100%;
+  height: 6px;
+  background: var(--noir-bg);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.mfe-academy .game-shell .decision-progress-fill {
+  height: 100%;
+  background: var(--noir-accent);
+  border-radius: 3px;
+  transition: width 300ms ease;
+}
+
+.mfe-academy .game-shell .decision-score {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--noir-accent);
+  border-radius: 4px;
+  background: var(--noir-bg);
+}
+
+.mfe-academy .game-shell .decision-score-label {
+  color: var(--noir-accent-dark);
+  font: 11px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mfe-academy .game-shell .decision-score-value {
+  color: var(--noir-accent);
+  font: 600 20px var(--font-mono);
+}
+
+.mfe-academy .game-shell .decision-question-container {
+  margin-bottom: 32px;
+}
+
+.mfe-academy .game-shell .decision-question h2 {
+  margin: 0 0 24px;
+  color: var(--noir-ink);
+  font: 500 24px/1.3 var(--font-display);
+}
+
+.mfe-academy .game-shell .decision-options {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding: 0;
+  border: 0;
+}
+
+.mfe-academy .game-shell .decision-question {
+  margin-bottom: 24px;
+  color: var(--noir-ink);
+  font: 500 24px/1.3 var(--font-display);
+}
+
+.mfe-academy .game-shell .decision-option input {
+  flex-shrink: 0;
+  accent-color: var(--noir-accent);
+}
+
+.mfe-academy .game-shell .decision-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--noir-border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--noir-ink);
+  font: 15px var(--font-sans);
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.mfe-academy .game-shell .decision-option:hover:not(.disabled) {
+  border-color: var(--noir-accent);
+  background: var(--noir-bg);
+}
+
+.mfe-academy .game-shell .decision-option.selected {
+  border-color: var(--noir-accent);
+  background: var(--noir-bg);
+}
+
+.mfe-academy .game-shell .decision-option.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mfe-academy .game-shell .decision-option-radio {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--noir-border);
+  border-radius: 50%;
+  background: transparent;
+  transition: all 180ms ease;
+}
+
+.mfe-academy .game-shell .decision-option.selected .decision-option-radio {
+  border-color: var(--noir-accent);
+  background: var(--noir-accent);
+}
+
+.mfe-academy .game-shell .decision-option.selected .decision-option-radio::after {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--noir-bg);
+  content: "";
+}
+
+.mfe-academy .game-shell .decision-option-label {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+
+.mfe-academy .game-shell .decision-hint-section {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--noir-border);
+}
+
+.mfe-academy .game-shell .decision-hint-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--noir-accent);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--noir-accent);
+  font: 600 13px var(--font-sans);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.mfe-academy .game-shell .decision-hint-button:hover {
+  background: var(--noir-bg);
+}
+
+.mfe-academy .game-shell .decision-hint {
+  margin-top: 12px;
+  padding: 14px;
+  border-left: 3px solid var(--noir-accent);
+  border-radius: 4px;
+  background: rgba(214, 139, 72, 0.08);
+  color: var(--noir-ink);
+}
+
+.mfe-academy .game-shell .decision-hint p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.mfe-academy .game-shell .decision-feedback-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.mfe-academy .game-shell .decision-result {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 8px;
+  background: var(--noir-bg);
+}
+
+.mfe-academy .game-shell .decision-result.correct {
+  border-left: 4px solid #4caf50;
+}
+
+.mfe-academy .game-shell .decision-result.incorrect {
+  border-left: 4px solid #f44336;
+}
+
+.mfe-academy .game-shell .decision-result-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  color: #4caf50;
+}
+
+.mfe-academy .game-shell .decision-result.incorrect .decision-result-icon {
+  color: #f44336;
+}
+
+.mfe-academy .game-shell .decision-result-content {
+  flex: 1;
+}
+
+.mfe-academy .game-shell .decision-result-content h3 {
+  margin: 0 0 12px;
+  color: var(--noir-ink);
+  font: 500 18px var(--font-display);
+}
+
+.mfe-academy .game-shell .decision-result-content p {
+  margin: 0 0 10px;
+  color: var(--noir-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.mfe-academy .game-shell .decision-result-content .decision-hint-button {
+  margin-top: 16px;
+}
+
+.mfe-academy .game-shell .decision-answer-reveal {
+  margin-top: 16px;
+}
+
+.mfe-academy .game-shell .decision-answer-reveal summary {
+  color: var(--noir-accent-dark);
+  cursor: pointer;
+}
+
+.mfe-academy .game-shell .decision-answer-reveal p {
+  margin-top: 10px;
+}
+
+.mfe-academy .game-shell .decision-option:focus-within,
+.mfe-academy .game-shell .decision-button:focus-visible,
+.mfe-academy .game-shell .decision-hint-button:focus-visible {
+  outline: 2px solid var(--noir-accent);
+  outline-offset: 3px;
+}
+
+.mfe-academy .game-shell .decision-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--noir-border);
+}
+
+.mfe-academy .game-shell .decision-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border: 1px solid var(--noir-border);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--noir-ink);
+  font: 600 14px var(--font-sans);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.mfe-academy .game-shell .decision-button:hover:not(:disabled) {
+  border-color: var(--noir-accent);
+  background: var(--noir-bg);
+  color: var(--noir-accent);
+}
+
+.mfe-academy .game-shell .decision-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mfe-academy .game-shell .decision-button--primary {
+  border-color: var(--noir-accent);
+  background: var(--noir-accent);
+  color: var(--noir-bg);
+}
+
+.mfe-academy .game-shell .decision-button--primary:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.mfe-academy .game-shell .decision-button--secondary {
+  border-color: var(--noir-border);
+  background: transparent;
+  color: var(--noir-ink);
+}
+
+@media (max-width: 750px) {
+  .mfe-academy .game-shell .decision-panel {
+    padding: 20px;
+  }
+
+  .mfe-academy .game-shell .decision-header {
+    flex-direction: column;
+  }
+
+  .mfe-academy .game-shell .decision-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .mfe-academy .game-shell .decision-button {
+    width: 100%;
+  }
+}
+
+
+.mfe-academy .game-shell .fact-sheet {
+  min-height: 100vh;
+  background-color: var(--noir-bg) !important;
+  color: var(--noir-ink) !important;
+  font-family: "DM Sans", sans-serif;
+  max-width: 1280px;
+  margin: auto;
+  padding: 32px 48px;
+}
+
+.mfe-academy .game-shell .fact-sheet .topbar {
+  margin: 0 -48px 25px -48px;
+  padding: 0 48px 25px 48px;
+}
+
+.mfe-academy .game-shell .fact-sheet .back-button {
+  padding: 15px 0 30px;
+  margin: 0;
+}
+
+.mfe-academy .game-shell .fact-sheet-heading {
+  margin: 2rem 0 3rem 0;
+  text-align: left;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.mfe-academy .game-shell .fact-sheet-heading .eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #d68b48;
+  margin-bottom: 0.5rem;
+}
+
+.mfe-academy .game-shell .fact-sheet-heading h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: var(--noir-ink) !important;
+  margin: 0.5rem 0;
+  line-height: 1.2;
+}
+
+.mfe-academy .game-shell .fact-sheet-heading p {
+  font-size: 1.1rem;
+  color: var(--noir-muted) !important;
+  margin: 0.5rem 0;
+}
+
+.mfe-academy .game-shell .fact-sheet-section {
+  margin: 3rem 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.mfe-academy .game-shell .fact-sheet-section h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--noir-ink);
+  margin: 0 0 1.5rem 0;
+  padding-bottom: 0.75rem;
+}
+
+.mfe-academy .game-shell .fact-sheet-content {
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+.mfe-academy .game-shell .fact-sheet-content p {
+  margin: 0 0 1rem 0;
+  color: var(--noir-ink) !important;
+}
+
+.mfe-academy .game-shell .fact-sheet-chart {
+  padding: 2rem 0;
+}
+
+.mfe-academy .game-shell .chart-subtitle {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--noir-ink);
+  margin-bottom: 0.5rem;
+}
+
+.mfe-academy .game-shell .chart-subtitle strong {
+  font-weight: 700;
+}
+
+.mfe-academy .game-shell .chart-caption {
+  font-size: 0.9rem;
+  color: var(--noir-muted) !important;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+.mfe-academy .game-shell .causal-diagram h3 {
+  margin: 0 0 0.5rem;
+  color: var(--noir-ink);
+  font-family: "Playfair Display", serif;
+  font-size: 1.25rem;
+}
+
+.mfe-academy .game-shell .causal-diagram-graphic {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 240px;
+  overflow: visible;
+}
+
+.mfe-academy .game-shell .causal-arrow {
+  fill: none;
+  stroke: var(--noir-accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.mfe-academy .game-shell .causal-node rect {
+  stroke-width: 2;
+}
+
+.mfe-academy .game-shell .causal-node text {
+  dominant-baseline: middle;
+  text-anchor: middle;
+  font-family: "DM Sans", sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.mfe-academy .game-shell .causal-node--cause rect {
+  fill: var(--noir-accent);
+  stroke: var(--noir-accent-dark);
+}
+
+.mfe-academy .game-shell .causal-node--cause text {
+  fill: #ffffff;
+}
+
+.mfe-academy .game-shell .causal-node--outcome rect {
+  fill: var(--noir-paper);
+  stroke: var(--noir-border);
+}
+
+.mfe-academy .game-shell .causal-node--outcome text {
+  fill: var(--noir-ink);
+}
+
+.mfe-academy .game-shell .causal-diagram-note {
+  max-width: 34rem;
+  margin: 0.25rem auto 0;
+  color: var(--noir-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.mfe-academy .game-shell .fact-sheet-plot {
+  width: 100%;
+  min-width: 0;
+}
+
+.mfe-academy .game-shell .chart-note,
+.mfe-academy .game-shell .chart-legend {
+  color: var(--noir-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.mfe-academy .game-shell .chart-note {
+  margin: 0.5rem 0;
+}
+
+.mfe-academy .game-shell .chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.mfe-academy .game-shell .chart-legend i {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-right: 0.3rem;
+  border-radius: 50%;
+}
+
+.mfe-academy .game-shell .chart-legend-women {
+  background: #d66ba0;
+}
+
+.mfe-academy .game-shell .chart-legend-men {
+  background: #3677b8;
+}
+
+.mfe-academy .game-shell .fact-sheet-table {
+  overflow-x: auto;
+}
+
+.mfe-academy .game-shell .fact-sheet-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.mfe-academy .game-shell .fact-sheet-table thead {
+  background-color: transparent;
+  border-bottom: 1px solid var(--noir-border);
+}
+
+.mfe-academy .game-shell .fact-sheet-table th {
+  padding: 1rem 0;
+  text-align: left;
+  font-weight: 600;
+  color: var(--noir-muted);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mfe-academy .game-shell .fact-sheet-table td {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--noir-border) !important;
+  color: var(--noir-ink) !important;
+  font-size: 0.95rem;
+}
+
+.mfe-academy .game-shell .fact-sheet-table tbody tr:hover {
+  background-color: var(--noir-panel) !important;
+}
+
+.mfe-academy .game-shell .fact-sheet-highlight {
+  background-color: transparent;
+  border-left: none;
+}
+
+.mfe-academy .game-shell .highlight-box {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  padding: 0;
+  background-color: transparent;
+  border-radius: 0;
+  border: none;
+}
+
+.mfe-academy .game-shell .highlight-box svg {
+  color: var(--noir-muted);
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+.mfe-academy .game-shell .highlight-box h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.3rem;
+  color: var(--noir-ink) !important;
+  margin: 0 0 0.75rem 0;
+}
+
+.mfe-academy .game-shell .highlight-box p {
+  margin: 0;
+  color: var(--noir-ink) !important;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.mfe-academy .game-shell .fact-sheet-actions {
+  margin: 4rem 0;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.mfe-academy .game-shell .fact-sheet-actions .primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  background-color: #d68b48;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+
+.mfe-academy .game-shell .fact-sheet-actions .primary-button:hover {
+  background-color: #e59d5a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(214, 139, 72, 0.3);
+}
+
+.mfe-academy .game-shell .fact-sheet .back-button {
+  padding-left: 0;
+  padding-right: 0;
+  margin-top: 32px;
+  margin-bottom: 0;
+  padding-bottom: 30px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .mfe-academy .game-shell .fact-sheet {
+    padding: 22px 18px;
+  }
+
+  .mfe-academy .game-shell .fact-sheet .topbar {
+    margin: 0 -18px 25px -18px;
+    padding: 0 18px 25px 18px;
+  }
+
+  .mfe-academy .game-shell .fact-sheet-heading h1 {
+    font-size: 2rem;
+  }
+
+  .mfe-academy .game-shell .fact-sheet-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .mfe-academy .game-shell .fact-sheet-chart {
+    padding: 1.5rem 0;
+  }
+
+  .mfe-academy .game-shell .highlight-box {
+    gap: 1rem;
+    padding: 0;
+  }
+
+  .mfe-academy .game-shell .chart-subtitle {
+    font-size: 0.85rem;
+  }
+}
+
+
+        .mfe-academy .game-shell .data-explorer {
+          max-width: 1500px;
+          margin: 0 auto;
+          padding: 32px clamp(18px, 3.5vw, 48px) 48px;
+        }
+
+        .mfe-academy .game-shell .data-explorer .back-button {
+          padding-bottom: 12px;
+        }
+
+        .mfe-academy .game-shell .data-explorer .evidence-heading {
+          padding: 16px 0 22px;
+        }
+
+        .mfe-academy .game-shell .data-explorer .evidence-heading h1 {
+          font-size: clamp(32px, 3.5vw, 48px);
+        }
+
+        .mfe-academy .game-shell .data-explorer .evidence-heading p {
+          margin-bottom: 0;
+        }
+
+        .mfe-academy .game-shell .data-workspace {
+          border-top: 1px solid var(--noir-border);
+        }
+
+        .mfe-academy .game-shell .data-layout {
+          display: grid;
+          grid-template-columns: minmax(280px, 2fr) minmax(0, 3fr);
+          gap: clamp(24px, 3vw, 48px);
+          padding-top: 28px;
+        }
+
+        .mfe-academy .game-shell .data-controls {
+          padding-right: 24px;
+          border-right: 1px solid var(--noir-border);
+        }
+
+        .mfe-academy .game-shell .data-variables {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+
+        .mfe-academy .game-shell .data-variables h2 {
+          margin: 0;
+          color: var(--noir-ink);
+          font: 600 16px var(--font-sans);
+        }
+
+        .mfe-academy .game-shell .explorer-choice {
+          margin: 0;
+          padding: 0;
+          border: 0;
+        }
+
+        .mfe-academy .game-shell .variable-options {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .mfe-academy .game-shell .explorer-option {
+          display: flex;
+          align-items: flex-start;
+          gap: 10px;
+          color: var(--noir-ink);
+          font: 14px var(--font-sans);
+          cursor: pointer;
+        }
+
+        .mfe-academy .game-shell .explorer-option input {
+          margin: 2px 0 0;
+          accent-color: var(--noir-accent);
+        }
+
+        .mfe-academy .game-shell .data-results {
+          min-width: 0;
+        }
+
+        .mfe-academy .game-shell .data-chart-heading {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 20px;
+          margin-bottom: 20px;
+        }
+
+        .mfe-academy .game-shell .data-chart-heading h2 {
+          font: 600 21px var(--font-sans);
+          color: var(--noir-ink);
+          margin: 0 0 4px 0;
+        }
+
+        .mfe-academy .game-shell .data-chart-heading p {
+          font-size: 14px;
+          color: var(--noir-muted);
+          margin: 0;
+        }
+
+        .mfe-academy .game-shell .data-info-panel {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 16px;
+          margin-top: 24px;
+        }
+
+        .mfe-academy .game-shell .info-block {
+          border-top: 2px solid var(--noir-border);
+          padding: 12px 0 0;
+        }
+
+        .mfe-academy .game-shell .info-label {
+          font-size: 11px;
+          color: var(--noir-muted);
+          font-weight: 600;
+          margin: 0 0 6px 0;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+
+        .mfe-academy .game-shell .info-value {
+          font-size: 15px;
+          font-weight: 600;
+          color: var(--noir-ink);
+          margin: 0;
+          font-family: "DM Mono", monospace;
+        }
+
+        .mfe-academy .game-shell .chart-container {
+          position: relative;
+          width: 100%;
+          height: 450px;
+          min-height: 450px;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .mfe-academy .game-shell .stats-section {
+          margin-top: 32px;
+        }
+
+        .mfe-academy .game-shell .stats-section h3 {
+          font-size: 15px;
+          font-weight: 600;
+          color: var(--noir-ink);
+          margin: 0 0 16px 0;
+        }
+
+        @media (max-width: 800px) {
+          .mfe-academy .game-shell .data-layout {
+            grid-template-columns: 1fr;
+            gap: 24px;
+          }
+
+          .mfe-academy .game-shell .data-controls {
+            padding: 0 0 24px;
+            border-right: 0;
+            border-bottom: 1px solid var(--noir-border);
+          }
+
+          .mfe-academy .game-shell .data-info-panel {
+            margin-top: 20px;
+          }
+        }
+
+        .mfe-academy .game-shell .sr-only {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          padding: 0;
+          margin: -1px;
+          overflow: hidden;
+          clip: rect(0, 0, 0, 0);
+          white-space: nowrap;
+          border-width: 0;
+        }
+      
+
+        .mfe-academy .game-shell .effect-explorer {
+          max-width: 1500px;
+          margin: 0 auto;
+          padding: 32px clamp(18px, 3.5vw, 48px) 48px;
+        }
+
+        .mfe-academy .game-shell .effect-explorer .back-button {
+          padding-bottom: 12px;
+        }
+
+        .mfe-academy .game-shell .effect-explorer .evidence-heading {
+          padding: 16px 0 22px;
+        }
+
+        .mfe-academy .game-shell .effect-explorer .evidence-heading h1 {
+          font-size: clamp(32px, 3.5vw, 48px);
+        }
+
+        .mfe-academy .game-shell .effect-explorer .evidence-heading p {
+          margin-bottom: 0;
+        }
+
+        .mfe-academy .game-shell .effect-workspace {
+          border-top: 1px solid var(--noir-border);
+        }
+
+        .mfe-academy .game-shell .effect-layout {
+          display: grid;
+          grid-template-columns: minmax(280px, 2fr) minmax(0, 3fr);
+          gap: clamp(24px, 3vw, 48px);
+          padding-top: 28px;
+        }
+
+        .mfe-academy .game-shell .effect-controls {
+          padding-right: 24px;
+          border-right: 1px solid var(--noir-border);
+        }
+
+        .mfe-academy .game-shell .effect-variables {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+        }
+
+        .mfe-academy .game-shell .effect-variables h2 {
+          margin: 0;
+          color: var(--noir-ink);
+          font: 600 16px var(--font-sans);
+        }
+
+        .mfe-academy .game-shell .effect-options {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          margin-top: 24px;
+          padding-top: 20px;
+          border-top: 1px solid var(--noir-border);
+        }
+
+        .mfe-academy .game-shell .effect-options h3 {
+          margin: 0;
+          color: var(--noir-ink);
+          font: 600 15px var(--font-sans);
+        }
+
+        .mfe-academy .game-shell .effect-view-mode {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          margin-top: 20px;
+          padding-top: 20px;
+          border-top: 1px solid var(--noir-border);
+        }
+
+        .mfe-academy .game-shell .effect-view-mode h3 {
+          margin: 0;
+          color: var(--noir-ink);
+          font: 600 15px var(--font-sans);
+        }
+
+        .mfe-academy .game-shell .control-group {
+          margin: 0;
+          padding: 0;
+          border: 0;
+        }
+
+        .mfe-academy .game-shell .control-group > div {
+          margin-bottom: 12px;
+        }
+
+        .mfe-academy .game-shell .control-group > div:last-child {
+          margin-bottom: 0;
+        }
+
+        .mfe-academy .game-shell .control-group label {
+          display: block;
+          margin-bottom: 6px;
+          color: var(--noir-muted);
+          font-size: 13px;
+          font-weight: 600;
+        }
+
+        .mfe-academy .game-shell .effect-select {
+          width: 100%;
+          padding: 10px 8px;
+          border: 1px solid var(--noir-border);
+          background: var(--noir-surface);
+          color: var(--noir-ink);
+          border-radius: 3px;
+          font: 14px var(--font-sans);
+        }
+
+        .mfe-academy .game-shell .effect-select:focus {
+          outline: 2px solid var(--noir-accent);
+          outline-offset: 2px;
+        }
+
+        .mfe-academy .game-shell .checkbox-label {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          color: var(--noir-ink);
+          font-size: 14px;
+          cursor: pointer;
+          margin-top: 8px;
+        }
+
+        .mfe-academy .game-shell .checkbox-label input {
+          margin: 0;
+          accent-color: var(--noir-accent);
+        }
+
+        .mfe-academy .game-shell .view-mode-buttons {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+
+        .mfe-academy .game-shell .view-mode-btn {
+          padding: 10px 12px;
+          border: 1px solid var(--noir-border);
+          border-radius: 3px;
+          background: var(--noir-bg);
+          color: var(--noir-muted);
+          font: 13px var(--font-sans);
+          cursor: pointer;
+          transition: all 0.2s ease;
+        }
+
+        .mfe-academy .game-shell .view-mode-btn:hover:not(:disabled) {
+          border-color: var(--noir-accent);
+          color: var(--noir-accent);
+          background: rgba(214, 139, 72, 0.08);
+        }
+
+        .mfe-academy .game-shell .view-mode-btn.active {
+          border-color: var(--noir-accent);
+          background: var(--noir-accent);
+          color: var(--noir-bg);
+          font-weight: 500;
+        }
+
+        .mfe-academy .game-shell .view-mode-btn:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+
+        .mfe-academy .game-shell .effect-correlation-panel {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 12px;
+          margin-top: 24px;
+        }
+
+        .mfe-academy .game-shell .correlation-block {
+          border-top: 2px solid var(--noir-border);
+          padding: 12px 0 0;
+        }
+
+        .mfe-academy .game-shell .correlation-label {
+          font-size: 11px;
+          color: var(--noir-muted);
+          font-weight: 600;
+          margin: 0 0 6px 0;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+
+        .mfe-academy .game-shell .correlation-value {
+          font-size: 15px;
+          font-weight: 600;
+          color: var(--noir-ink);
+          margin: 0;
+          font-family: "DM Mono", monospace;
+        }
+
+        .mfe-academy .game-shell .correlation-unavailable {
+          font-size: 15px;
+          font-weight: 600;
+          color: var(--noir-muted);
+          margin: 0;
+        }
+
+        .mfe-academy .game-shell .correlation-note {
+          font-size: 12px;
+          color: var(--noir-muted);
+          margin: 6px 0 0 0;
+          line-height: 1.5;
+        }
+
+        .mfe-academy .game-shell .effect-results {
+          min-width: 0;
+        }
+
+        .mfe-academy .game-shell .effect-chart-heading {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 20px;
+          margin-bottom: 20px;
+        }
+
+        .mfe-academy .game-shell .effect-chart-heading h2 {
+          font: 600 21px var(--font-sans);
+          color: var(--noir-ink);
+          margin: 0 0 4px 0;
+        }
+
+        .mfe-academy .game-shell .effect-chart-heading p {
+          font-size: 14px;
+          color: var(--noir-muted);
+          margin: 0;
+        }
+
+        .mfe-academy .game-shell .chart-subheading {
+          margin: 8px 0 0 !important;
+          color: var(--noir-muted);
+          font-size: 12px;
+          font-style: italic;
+        }
+
+        .mfe-academy .game-shell .explorer-info {
+          padding: 20px;
+          color: var(--noir-muted);
+          font-size: 14px;
+          text-align: center;
+          background: var(--noir-panel);
+          border-radius: 3px;
+        }
+
+        .mfe-academy .game-shell .chart-info {
+          margin: 16px 0 0;
+          color: var(--noir-muted);
+          font-size: 13px;
+        }
+
+        .mfe-academy .game-shell .next-button {
+          margin-top: 24px;
+          padding: 12px 24px;
+          border: 1px solid var(--noir-accent);
+          background: var(--noir-accent);
+          color: white;
+          border-radius: 4px;
+          font: 12px var(--font-mono);
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.2s;
+        }
+
+        .mfe-academy .game-shell .next-button:hover {
+          opacity: 0.9;
+        }
+
+        .mfe-academy .game-shell .next-button:focus-visible {
+          outline: 2px solid var(--noir-accent);
+          outline-offset: 2px;
+        }
+
+        @media (max-width: 800px) {
+          .mfe-academy .game-shell .effect-layout {
+            grid-template-columns: 1fr;
+            gap: 24px;
+          }
+
+          .mfe-academy .game-shell .effect-controls {
+            padding: 0 0 24px;
+            border-right: 0;
+            border-bottom: 1px solid var(--noir-border);
+          }
+        }
+
+        .mfe-academy .game-shell .sr-only {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          padding: 0;
+          margin: -1px;
+          overflow: hidden;
+          clip: rect(0, 0, 0, 0);
+          white-space: nowrap;
+          border-width: 0;
+        }
+      
+
+        .mfe-academy .game-shell .regression-explorer {
+          max-width: 1500px;
+          margin: 0 auto;
+          padding: 32px clamp(18px, 3.5vw, 48px) 48px;
+        }
+
+        .mfe-academy .game-shell .regression-explorer .back-button {
+          padding-bottom: 12px;
+        }
+
+        .mfe-academy .game-shell .regression-explorer .evidence-heading {
+          padding: 16px 0 22px;
+        }
+
+        .mfe-academy .game-shell .regression-explorer .evidence-heading h1 {
+          font-size: clamp(32px, 3.5vw, 48px);
+        }
+
+        .mfe-academy .game-shell .regression-explorer .evidence-heading p {
+          margin-bottom: 0;
+        }
+
+        .mfe-academy .game-shell .regression-workspace {
+          border-top: 1px solid var(--noir-border);
+        }
+
+        .mfe-academy .game-shell .regression-layout {
+          display: grid;
+          grid-template-columns: minmax(320px, 2fr) minmax(0, 3fr);
+          gap: clamp(24px, 3vw, 48px);
+          padding-top: 28px;
+        }
+
+        .mfe-academy .game-shell .regression-controls {
+          padding-right: 24px;
+          border-right: 1px solid var(--noir-border);
+        }
+
+        .mfe-academy .game-shell .regression-variables {
+          display: flex;
+          flex-direction: column;
+          gap: 18px;
+        }
+
+        .mfe-academy .game-shell .regression-variables h2 {
+          margin: 0;
+          color: var(--noir-ink);
+          font: 600 16px var(--font-sans);
+        }
+
+        .mfe-academy .game-shell .regression-variables label {
+          display: block;
+          margin-bottom: 8px;
+          color: var(--noir-muted);
+          font-size: 13px;
+        }
+
+        .mfe-academy .game-shell .confounder-select {
+          width: 100%;
+          padding: 11px 8px;
+          border: 1px solid var(--noir-border);
+          background: var(--noir-surface);
+          color: var(--noir-ink);
+          border-radius: 3px;
+          font: 14px var(--font-sans);
+        }
+
+        .mfe-academy .game-shell .confounder-info {
+          border-top: 1px solid var(--noir-border);
+          padding-top: 16px;
+        }
+
+        .mfe-academy .game-shell .confounder-info p {
+          font-size: 13px;
+          color: var(--noir-muted);
+          margin: 0;
+          line-height: 1.6;
+        }
+
+        .mfe-academy .game-shell .model-explanation p {
+          margin: 0 0 10px;
+          color: var(--noir-muted);
+          font-size: 13px;
+          line-height: 1.6;
+        }
+
+        .mfe-academy .game-shell .model-explanation p:last-child {
+          margin-bottom: 0;
+        }
+
+        .mfe-academy .game-shell .regression-results {
+          min-width: 0;
+        }
+
+        .mfe-academy .game-shell .regression-chart-heading {
+          display: flex;
+          align-items: flex-start;
+          justify-content: space-between;
+          gap: 20px;
+          margin-bottom: 18px;
+          color: var(--noir-accent-dark);
+        }
+
+        .mfe-academy .game-shell .regression-chart-heading h2 {
+          font: 600 21px var(--font-sans);
+          color: var(--noir-ink);
+          margin: 0 0 4px 0;
+        }
+
+        .mfe-academy .game-shell .regression-chart-heading p {
+          font-size: 14px;
+          color: var(--noir-muted);
+          margin: 0;
+        }
+
+        .mfe-academy .game-shell .coefficient-plot-container {
+          background: var(--noir-surface);
+          border: 1px solid var(--noir-border);
+          border-radius: 4px;
+          padding: clamp(16px, 3vw, 32px);
+        }
+
+        .mfe-academy .game-shell .regression-stats-panel {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 16px;
+          margin-top: 24px;
+        }
+
+        .mfe-academy .game-shell .stat-block {
+          border-top: 2px solid var(--noir-border);
+          padding: 14px 0 0;
+        }
+
+        .mfe-academy .game-shell .stat-block h3 {
+          font-size: 14px;
+          font-weight: 600;
+          color: var(--noir-ink);
+          margin: 0 0 8px 0;
+        }
+
+        .mfe-academy .game-shell .stat-label {
+          font-size: 12px;
+          color: var(--noir-muted);
+          margin: 8px 0 2px 0;
+        }
+
+        .mfe-academy .game-shell .stat-value {
+          font-size: 14px;
+          font-weight: 600;
+          color: var(--noir-ink);
+          margin: 0 0 4px 0;
+          font-family: "DM Mono", monospace;
+        }
+
+        .mfe-academy .game-shell .stat-value.ci {
+          font-size: 12px;
+          overflow-wrap: anywhere;
+        }
+
+        .mfe-academy .game-shell .stat-value.significant {
+          color: #006f50;
+        }
+
+        .mfe-academy .game-shell .stat-value.positive {
+          color: #006f50;
+        }
+
+        .mfe-academy .game-shell .stat-value.negative {
+          color: #a04b16;
+        }
+
+        .mfe-academy .game-shell .stat-value.substantial,
+        .mfe-academy .game-shell .stat-value.moderate,
+        .mfe-academy .game-shell .stat-value.minimal,
+        .mfe-academy .game-shell .stat-value.negligible {
+          color: var(--noir-accent-dark);
+        }
+
+        .mfe-academy .game-shell .stat-block.confounding {
+          grid-column: 1 / -1;
+        }
+
+        .mfe-academy .game-shell .confounding-explanation {
+          max-width: 75ch;
+          font-size: 13px;
+          color: var(--noir-muted);
+          margin: 8px 0 0 0;
+          line-height: 1.6;
+        }
+
+        @media (max-width: 800px) {
+          .mfe-academy .game-shell .regression-layout {
+            grid-template-columns: 1fr;
+            gap: 24px;
+          }
+
+          .mfe-academy .game-shell .regression-controls {
+            display: contents;
+          }
+
+          .mfe-academy .game-shell .regression-variables {
+            gap: 12px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--noir-border);
+          }
+
+          .mfe-academy .game-shell .regression-stats-panel {
+            order: 2;
+            margin-top: 0;
+          }
+        }
+
+        @media (max-width: 360px) {
+          .mfe-academy .game-shell .regression-stats-panel {
+            grid-template-columns: 1fr;
+          }
+
+          .mfe-academy .game-shell .stat-block.confounding {
+            grid-column: 1;
+          }
+        }
+      
+
+        .mfe-academy .game-shell .dot-whisker-plot {
+          font-family: var(--font-sans);
+          max-width: 660px;
+          margin: 0 auto;
+        }
+
+        .mfe-academy .game-shell .plot-legend {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px 24px;
+          color: var(--noir-ink);
+          font-size: 13px;
+        }
+
+        .mfe-academy .game-shell .plot-legend span {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+        }
+
+        .mfe-academy .game-shell .plot-legend i {
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          background: #00698e;
+        }
+
+        .mfe-academy .game-shell .plot-legend .legend-adjusted {
+          background: #aa501c;
+        }
+
+        .mfe-academy .game-shell .plot-legend .legend-zero {
+          width: 16px;
+          height: 0;
+          border-top: 2px dashed #59676b;
+          border-radius: 0;
+          background: none;
+        }
+
+        .mfe-academy .game-shell .dot-whisker-plot svg {
+          display: block;
+          width: 100%;
+          max-height: 300px;
+          margin: 12px auto 0;
+        }
+
+        .mfe-academy .game-shell .plot-caption {
+          margin: 0;
+          color: var(--noir-muted);
+          font-size: 12px;
+          text-align: center;
+        }
+
+        @media (max-width: 600px) {
+          .mfe-academy .game-shell .dot-whisker-plot svg text {
+            font-size: 20px;
+          }
+        }
+      

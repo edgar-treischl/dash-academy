@@ -1,12 +1,13 @@
 
 import { Link } from "react-router-dom";
-import { Box, Map, BookCheck, Settings, ChartColumnBig, Rocket, Lightbulb, GraphHub } from "lucide-react";
+import { Box, Map, BookCheck, Settings, ChartColumnBig, Rocket, Lightbulb, GraphHub, Search } from "lucide-react";
 import "../styles/landing.css";
 
 
 
 const featureLinks = [
   { label: "Explore", path: "/retention", icon: ChartColumnBig, description: "Beispiel App" },
+  { label: "Case 001", path: "/cases/001", icon: Search, description: "Digitale Ausstattung und Mathematikleistung untersuchen." },
   { label: "Learn", path: "/learning-path", icon: Map, description: "Beispiel Roadmap" },
   { label: "Connect", path: "/.", icon: GraphHub, description: "Example Button" },
   { label: "Settings", path: "/settings", icon: Settings, description: "Example Page" }

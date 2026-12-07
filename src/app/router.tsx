@@ -8,6 +8,7 @@ import ModulePage from "../pages/ModulePage";
 import LessonPage from "../pages/LessonPage";
 import SettingsPage from "../pages/SettingsPage";
 import RetentionPage from "../pages/RetentionPage";
+import Case001Page from "../features/case-001/Case001Page";
 
 export const routes: RouteObject[] = [
   {
@@ -37,6 +38,10 @@ export const routes: RouteObject[] = [
       {
         path: "retention",
         element: <RetentionPage />
+      },
+      {
+        path: "cases/001",
+        element: <Case001Page />
       }
     ]
   }

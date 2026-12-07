@@ -3,9 +3,10 @@ import { useLocation } from "react-router-dom";
 
 type ScrollToTopProps = {
   contentRef: RefObject<HTMLElement | null>;
+  resetKey?: string;
 };
 
-const ScrollToTop = ({ contentRef }: ScrollToTopProps) => {
+const ScrollToTop = ({ contentRef, resetKey }: ScrollToTopProps) => {
   const { pathname } = useLocation();
 
   useLayoutEffect(() => {
@@ -24,7 +25,7 @@ const ScrollToTop = ({ contentRef }: ScrollToTopProps) => {
       left: 0,
       behavior: "instant",
     });
-  }, [pathname, contentRef]);
+  }, [pathname, contentRef, resetKey]);
 
   return null;
 };
