@@ -1,7 +1,6 @@
 import { motion } from "motion/react";
 import { cases } from "../data/cases";
 import { useGameStore } from "../store/gameStore";
-import caseImage from "../assets/plot.svg";
 
 
 export function Headquarters() {
@@ -15,6 +14,9 @@ export function Headquarters() {
   const openRegressionExplorer = useGameStore((state) => state.openRegressionExplorer);
   const openDecisionRoom = useGameStore((state) => state.openDecisionRoom);
   const gameCase = cases.find((item) => item.id === selectedCaseId);
+  
+  // Construct asset URL for MFE compatibility
+  const assetUrl = `${new URL(/* @vite-ignore */ '../', import.meta.url).href}assets/plot.svg`;
 
   if (!gameCase || !progress) {
     return (
@@ -88,7 +90,7 @@ export function Headquarters() {
         {gameCase.caseImage && gameCase.caseImage !== "NULL" && (
           <figure className="hub-case-image">
             <img
-              src={caseImage}
+              src={assetUrl}
               alt={gameCase.title}
             />
           </figure>
